@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sana Kamiya | Análisis Ráster La Molina</title>
-  <meta name="description" content="Teledetección satelital con Sentinel-2 y evaluación del estándar OMS de 10 m² de verde por habitante en el Distrito de La Molina, Lima.">
+  <title>Sana Kamiya | Análisis Ráster NDVI — La Molina, Lima</title>
+  <meta name="description" content="Cálculo de NDVI a 10 m con Sentinel-2 L2A (febrero de 2024) en el distrito de La Molina, Lima, Perú, y comparación con registros públicos de áreas verdes.">
   <link rel="canonical" href="https://sanachavez79-k.github.io/portafolio/projects/la-molina-raster-analysis.html">
 
   <!-- Open Graph / LinkedIn / Facebook -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sanachavez79-k.github.io/portafolio/projects/la-molina-raster-analysis.html">
-  <meta property="og:title" content="Diagnóstico Ráster y Desigualdad Verde: La Molina, Lima | Sana Kamiya">
-  <meta property="og:description" content="Teledetección satelital con Sentinel-2 y evaluación del estándar OMS de 10 m² de verde por habitante en el Distrito de La Molina, Lima.">
-  <meta property="og:image" content="https://sanachavez79-k.github.io/portafolio/images/fig3_la_molina_ndvi.png">
+  <meta property="og:title" content="Índice de Vegetación (NDVI) en La Molina, Lima | Sana Kamiya">
+  <meta property="og:description" content="Análisis ráster con Sentinel-2 L2A (10 m, febrero de 2024) en el distrito de La Molina, Lima, y contraste con datos municipales de áreas verdes de uso público.">
+  <meta property="og:image" content="https://sanachavez79-k.github.io/portafolio/images/projects/la-molina-ndvi/la_molina_ndvi_card.jpg">
+  <meta property="og:image:secure_url" content="https://sanachavez79-k.github.io/portafolio/images/projects/la-molina-ndvi/la_molina_ndvi_card.jpg">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Diagnóstico Ráster y Desigualdad Verde: La Molina, Lima | Sana Kamiya">
-  <meta name="twitter:description" content="Teledetección satelital con Sentinel-2 y evaluación del estándar OMS de 10 m² de verde por habitante en el Distrito de La Molina, Lima.">
-  <meta name="twitter:image" content="https://sanachavez79-k.github.io/portafolio/images/fig3_la_molina_ndvi.png">
+  <meta name="twitter:title" content="Índice de Vegetación (NDVI) en La Molina, Lima | Sana Kamiya">
+  <meta name="twitter:description" content="Análisis ráster con Sentinel-2 L2A (10 m, febrero de 2024) en el distrito de La Molina, Lima.">
+  <meta name="twitter:image" content="https://sanachavez79-k.github.io/portafolio/images/projects/la-molina-ndvi/la_molina_ndvi_card.jpg">
+
   <link rel="stylesheet" href="../styles/style.css?v=2.1">
   <script src="../js/lang.js" defer></script>
 </head>
@@ -43,9 +45,9 @@
           <li>
             <a href="../about.html">
               <span data-lang="es">Sobre Mí</span>
-              <span data-lang="ca">Sobre Mí</span>
-              <span data-lang="en">About Me</span>
-              <span data-lang="ja">自己紹介</span>
+              <span data-lang="ca">Sobre Mi</span>
+              <span data-lang="en">About</span>
+              <span data-lang="ja">プロフィール</span>
             </a>
           </li>
           <li>
@@ -66,387 +68,317 @@
           </li>
         </ul>
       </nav>
-      <div class="lang-switch">
-        <button class="lang-btn active" data-lang-target="es">ES</button>
-        <button class="lang-btn" data-lang-target="ca">CA</button>
-        <button class="lang-btn" data-lang-target="en">EN</button>
-        <button class="lang-btn" data-lang-target="ja">JA</button>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang-select="es">ES</button>
+        <button class="lang-btn" data-lang-select="ca">CA</button>
+        <button class="lang-btn" data-lang-select="en">EN</button>
+        <button class="lang-btn" data-lang-select="ja">JA</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <main class="project-layout">
-    <article class="project-body">
-      
-      <!-- Project Header -->
-      <div class="project-header">
-        <h1 class="project-title">
-          <span data-lang="es">Diagnóstico Ráster y Desigualdad Verde: Distrito de La Molina, Lima</span>
-          <span data-lang="ca">Diagnòstic Ràster i Desigualtat Verda: Districte de La Molina, Lima</span>
-          <span data-lang="en">Raster Diagnosis & Green Inequality: La Molina District, Lima</span>
-          <span data-lang="ja">ラスター空間解析と緑地格差の診断：ペルー・リマ市ラ・モリーナ区</span>
-        </h1>
-        <div class="project-tags">
-          <span class="tag">GIS & Remote Sensing</span>
-          <span class="tag">Sentinel-2 (10m)</span>
-          <span class="tag">NDVI & Urban Planning</span>
-          <span class="tag">Lima Metropolitana</span>
-        </div>
-      </div>
+  <!-- Project Header Banner -->
+  <section class="project-detail-header">
+    <h1 class="font-serif">
+      <span data-lang="es">Índice de Vegetación (NDVI) y Cobertura Verde: Distrito de La Molina, Lima</span>
+      <span data-lang="ca">Índex de Vegetació (NDVI) i Cobertura Verda: Districte de La Molina, Lima</span>
+      <span data-lang="en">Vegetation Index (NDVI) &amp; Green Cover: La Molina District, Lima</span>
+      <span data-lang="ja">植生指数（NDVI）と緑被分布の空間解析：ペルー・リマ市ラ・モリーナ区</span>
+    </h1>
 
-      <!-- Section 1: Context & Objectives -->
+    <div class="project-meta-badges">
+      <span class="badge">QGIS 3.44</span>
+      <span class="badge">Python (Rasterio / GeoPandas)</span>
+      <span class="badge">Sentinel-2 L2A (10 m)</span>
+      <span class="badge">La Molina, Lima</span>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <main class="container project-layout">
+
+    <article class="project-body">
+
+      <!-- Section 1: Context & Motivation -->
       <section class="project-section">
         <h2>
-          <span data-lang="es">Contexto y Objetivos del Proyecto</span>
-          <span data-lang="ca">Context i Objectius del Projecte</span>
-          <span data-lang="en">Project Context & Objectives</span>
-          <span data-lang="ja">プロジェクト概要と研究背景</span>
+          <span data-lang="es">Contexto y Motivación</span>
+          <span data-lang="ca">Context i Motivació</span>
+          <span data-lang="en">Context &amp; Motivation</span>
+          <span data-lang="ja">背景と目的</span>
         </h2>
-        
-        <p data-lang="es">
-          Lima Metropolitana, situada sobre la franja desértica de la costa central peruana, es la segunda metrópoli desértica más grande del mundo tras El Cairo, con una precipitación anual prácticamente nula (&lt; 15 mm). En este contexto de extrema aridez, el <strong>Distrito de La Molina</strong> (48.82 km² y aprox. 148,000 habitantes) es comúnmente presentado en las estadísticas oficiales como uno de los distritos con mayor dotación de áreas verdes de la capital. No obstante, surge la pregunta crítica: ¿es esta vegetación accesible y equitativa para toda la población, o responde a un espejismo derivado de grandes recintos privados y agrícolas?
+        <p>
+          <span data-lang="es">
+            Durante el máster en la UPC realicé una práctica de análisis ráster con imágenes satelitales aplicada al Área Metropolitana de Barcelona. Como ejercicio independiente, apliqué el mismo procedimiento al distrito de <strong>La Molina (Lima, Perú)</strong>, un lugar que considero mi segunda casa. La estrella (★) señalada en la cartografía marca el entorno de mi vivienda en <strong>Santa Patricia 1ra Etapa (Calle Guatemala)</strong>.
+          </span>
+          <span data-lang="ca">
+            Durant el màster a la UPC vaig fer una pràctica d'anàlisi ràster amb imatges satel·litàries aplicada a l'Àrea Metropolitana de Barcelona. Com a exercici propi, vaig aplicar el mateix procediment al districte de <strong>La Molina (Lima, Perú)</strong>, un lloc que considero la meva segona casa. L'estrella (★) del mapa marca l'entorn del meu domicili a <strong>Santa Patricia 1ra Etapa (Calle Guatemala)</strong>.
+          </span>
+          <span data-lang="en">
+            During my master's coursework at UPC, we conducted a satellite raster analysis exercise for the Barcelona Metropolitan Area. As a self-directed exercise, I applied the same workflow to the district of <strong>La Molina (Lima, Peru)</strong>, which is a second home to me. The star (★) on the map marks the neighborhood near my house in <strong>Santa Patricia 1ra Etapa (Calle Guatemala)</strong>.
+          </span>
+          <span data-lang="ja">
+            UPC修士課程の課題でバルセロナ大都市圏に対して行った衛星ラスター解析と同じ手順を、第二の故郷であるペルー・リマ市の<strong>ラ・モリーナ（La Molina）区</strong>に適用しました。地図上の ★ 印は、家の近所にあたる <strong>Santa Patricia 1ra Etapa（Calle Guatemala 周辺）</strong>の位置を示しています。
+          </span>
         </p>
-        <p data-lang="ca">
-          Lima Metropolitana, situada sobre la franja desèrtica de la costa central peruana, és la segona metròpoli desèrtica més gran del món després del Caire, amb una precipitació anual pràcticament nul·la (&lt; 15 mm). En aquest context d'extrema aridesa, el <strong>Districte de La Molina</strong> (48.82 km² i aprox. 148,000 habitants) és comunament presentat en les estadístiques oficials com un dels districtes amb major dotació d'àrees verdes de la capital. Tanmateix, sorgeix la pregunta crítica: és aquesta vegetació accessible i equitativa per a tota la població, o respon a un miratge derivat de grans recintes privats i agrícoles?
+        <p>
+          <span data-lang="es">
+            El objetivo fue medir la distribución espacial de la vegetación activa mediante teledetección y contrastarla con las cifras oficiales de áreas verdes de uso público del distrito.
+          </span>
+          <span data-lang="ca">
+            L'objectiu va ser mesurar la distribució espacial de la vegetació activa mitjançant teledetecció i contrastar-la amb les xifres oficials d'àrees verdes d'ús públic del districte.
+          </span>
+          <span data-lang="en">
+            The objective was to measure the spatial distribution of active vegetation via remote sensing and compare it against official municipal figures for public green spaces.
+          </span>
+          <span data-lang="ja">
+            本解析では、衛星データから区内の実質的な植生分布を定量的に抽出し、公的統計における公共利用緑地面積との違いを確認することを目的としました。
+          </span>
         </p>
-        <p data-lang="en">
-          Lima Metropolitan Area, situated on the arid coastal strip of central Peru, is the world's second-largest desert metropolis after Cairo, with virtually zero annual rainfall (&lt; 15 mm). In this hyper-arid environment, the <strong>District of La Molina</strong> (48.82 km² and approx. 148,000 inhabitants) is frequently cited in municipal records as one of Lima's greenest residential districts. However, a critical urban question arises: is this functional green biomass equitably distributed and publicly accessible, or does it reflect an oasis mirage driven by elite private clubs and agricultural research facilities?
-        </p>
-        <p data-lang="ja">
-          ペルー中央海岸の砂漠地帯に位置するリマ大都市圏は、カイロに次ぐ世界第2位の砂漠大都市であり、年間降水量はほぼゼロ（15mm未満）です。この極限的な乾燥環境において、<strong>ラ・モリーナ区（La Molina：面積48.82 km²、人口約14.8万人）</strong>は、公式統計上「リマ市内で最も緑豊かな住宅都市」として広く知られています。しかし、この豊かな植生は本当に市民全体へ公平に配分されているのか、それとも特権的な私有クラブや大学農場が生み出す「緑の蜃気楼」に過ぎないのかという都市計画上の根源的な問いが浮かび上がります。
-        </p>
+      </section>
 
-        <div class="project-figure">
-          <img src="../images/fig1_la_molina_delimitacion.png" alt="Figura 1: Delimitación Distrital y Sectores Vecinales de La Molina" loading="lazy">
-          <p class="figure-caption">
-            <span data-lang="es">Figura 1: Delimitación distrital y zonificación sectorial de La Molina (Santa Patricia, Camacho, Rinconada, La Planicie, Musa y Campus UNALM) procesados en QGIS/GeoPandas. Se destaca la Calle Guatemala en Santa Patricia 1ra Etapa.</span>
-            <span data-lang="ca">Figura 1: Delimitació districtal i zonificació sectorial de La Molina (Santa Patricia, Camacho, Rinconada, La Planicie, Musa i Campus UNALM) processats en QGIS/GeoPandas. Es destaca el Carrer Guatemala a Santa Patricia 1ra Etapa.</span>
-            <span data-lang="en">Figure 1: District boundary and sector-level zonation of La Molina (Santa Patricia, Camacho, Rinconada, La Planicie, Musa, and UNALM Agrarian Campus) processed in QGIS/GeoPandas. Calle Guatemala in Santa Patricia is highlighted.</span>
-            <span data-lang="ja">図1：ラ・モリーナ区の行政界と主要セクター区分（サンタ・パトリシア、カマチョ、リンコナーダ、ラ・プラニシエ、ムーサ、UNALM農科大学キャンパス）。サンタ・パトリシア第1期のグアテマラ通り（Calle Guatemala）を中心位置として明示。</span>
-          </p>
+      <!-- Section 2: Main Cartography -->
+      <section class="project-section">
+        <h2>
+          <span data-lang="es">Cartografía NDVI (QGIS 3.44)</span>
+          <span data-lang="ca">Cartografia NDVI (QGIS 3.44)</span>
+          <span data-lang="en">NDVI Cartography (QGIS 3.44)</span>
+          <span data-lang="ja">NDVI 主題図（QGIS 3.44）</span>
+        </h2>
+
+        <div class="slide-container">
+          <a href="../images/projects/la-molina-ndvi/la_molina_ndvi_map_full.png" target="_blank" title="Ver mapa a 300 DPI">
+            <img src="../images/projects/la-molina-ndvi/la_molina_ndvi_map_web.jpg" alt="Índice de Vegetación (NDVI) — Distrito de La Molina, Lima" class="slide-image">
+          </a>
+          <div class="slide-caption">
+            <span data-lang="es"><strong>Figura 1:</strong> Mapa de NDVI del distrito de La Molina elaborado en QGIS 3.44 a partir de Sentinel-2 L2A (14 de febrero de 2024, resolución 10 m, EPSG:32718). La estrella indica Calle Guatemala (Santa Patricia).</span>
+            <span data-lang="ca"><strong>Figura 1:</strong> Mapa de NDVI del districte de La Molina elaborat amb QGIS 3.44 a partir de Sentinel-2 L2A (14 de febrer de 2024, resolució 10 m, EPSG:32718). L'estrella indica Calle Guatemala (Santa Patricia).</span>
+            <span data-lang="en"><strong>Figure 1:</strong> NDVI map of La Molina created in QGIS 3.44 from Sentinel-2 L2A imagery (February 14, 2024; 10 m resolution; EPSG:32718). The star marks Calle Guatemala in Santa Patricia.</span>
+            <span data-lang="ja"><strong>図1：</strong>Sentinel-2 L2A（2024年2月14日、解像度10m、EPSG:32718）から QGIS 3.44 で作成したラ・モリーナ区のNDVI主題図。★印は Santa Patricia の Calle Guatemala。</span>
+          </div>
         </div>
       </section>
 
-      <!-- Section 2: Methodology -->
+      <!-- Section 3: Data & Methodology -->
       <section class="project-section">
         <h2>
-          <span data-lang="es">Metodología y Procesamiento de Imágenes Satelitales</span>
-          <span data-lang="ca">Metodologia i Processament d'Imatges Satel·litàries</span>
-          <span data-lang="en">Methodology & Satellite Image Processing</span>
-          <span data-lang="ja">データ処理および空間解析手法</span>
+          <span data-lang="es">Datos y Procedimiento</span>
+          <span data-lang="ca">Dades i Procediment</span>
+          <span data-lang="en">Data &amp; Workflow</span>
+          <span data-lang="ja">使用データと処理手順</span>
         </h2>
-
-        <p data-lang="es">
-          La metodología aplicada adapta de forma rigurosa el marco de análisis ráster desarrollado en la UPC, articulando dos etapas de procesamiento geoespacial:
-        </p>
-        <p data-lang="ca">
-          La metodologia aplicada adapta de forma rigorosa el marc d'anàlisi ràster desenvolupat a la UPC, articulant dues etapes de processament geoespacial:
-        </p>
-        <p data-lang="en">
-          The research methodology rigorously implements the UPC raster framework across two primary geospatial processing phases:
-        </p>
-        <p data-lang="ja">
-          本研究では、カタルーニャ工科大学（UPC）で確立したラスター解析フレームワークを忠実に適用し、以下の2つの空間データ処理工程を実施しました：
-        </p>
-
-        <ul class="methodology-list">
+        <ul style="line-height: 1.8; padding-left: 1.2rem; margin-bottom: 1.5rem;">
           <li>
-            <span data-lang="es"><strong>Fase 1: Adquisición Multiespectral y Enmascaramiento:</strong> Descarga y recorte por máscara poligonal de datos Sentinel-2 Level-2A (Copernicus) capturados el 14 de febrero de 2024 (pleno verano austral) con cobertura de nubes del 0.0%. Selección de bandas espectrales B04 (Rojo, 665 nm) y B08 (Infrarrojo Cercano - NIR, 842 nm) a 10m de resolución espacial nativa (EPSG:32718 / UTM Zona 18S).</span>
-            <span data-lang="ca"><strong>Fase 1: Adquisició Multiespectral i Emmacaraments:</strong> Descàrrega i retall per màscara poligonal de dades Sentinel-2 Level-2A (Copernicus) capturades el 14 de febrer de 2024 (plen estiu austral) amb cobertura de núvols del 0.0%. Selecció de bandes espectrals B04 (Vermell, 665 nm) i B08 (Infraroig Proper - NIR, 842 nm) a 10m de resolució espacial nativa (EPSG:32718 / UTM Zona 18S).</span>
-            <span data-lang="en"><strong>Phase 1: Multispectral Acquisition & Masking:</strong> Extraction and spatial clipping of cloud-free (0.0% cloud cover) Sentinel-2 Level-2A (Copernicus) imagery from February 14, 2024 (peak austral summer). Utilization of Band 4 (Red, 665 nm) and Band 8 (NIR, 842 nm) at native 10-meter spatial resolution (EPSG:32718 / UTM Zone 18S).</span>
-            <span data-lang="ja"><strong>フェーズ1：マルチスペクトル画像取得と幾何マスク：</strong> 2024年2月14日（南半球の真夏）観測のSentinel-2 Level-2A地表反射率プロダクト（雲被覆率0.0%の完全快晴画像）を取得。バンド4（赤色光：665nm）およびバンド8（近赤外光：842nm）のネイティブ10m解像度データを行政境界ポリゴンによりクリップ処理。</span>
+            <span data-lang="es"><strong>Imagen satelital:</strong> Sentinel-2 Level-2A (Copernicus/ESA) capturada el 14 de febrero de 2024, con 0% de nubosidad sobre el distrito y reflectancia corregida a superficie.</span>
+            <span data-lang="ca"><strong>Imatge satel·litària:</strong> Sentinel-2 Level-2A (Copernicus/ESA) capturada el 14 de febrer de 2024, amb 0% de nuvolositat sobre el districte i reflectància corregida a superfície.</span>
+            <span data-lang="en"><strong>Satellite imagery:</strong> Sentinel-2 Level-2A (Copernicus/ESA) captured on February 14, 2024, with 0% cloud cover over the study area and surface reflectance correction.</span>
+            <span data-lang="ja"><strong>衛星画像：</strong>Sentinel-2 Level-2A（Copernicus/ESA、2024年2月14日観測、対象エリア雲量0%、地表反射率補正済み）。</span>
           </li>
           <li>
-            <span data-lang="es"><strong>Fase 2: Cálculo de NDVI y Umbralización Biofísica:</strong> Generación del índice normalizado de vegetación NDVI = (NIR - RED) / (NIR + RED). Aplicación de umbral cuantitativo biofísico (NDVI &gt; 0.30) para aislar la biomasa vegetal activa real frente al asfalto, hormigón y los cerros rocosos inertes. Generación adicional de versión re-muestreada a 5.0m mediante convolución bicúbica.</span>
-            <span data-lang="ca"><strong>Fase 2: Càlcul de NDVI i Llindarització Biofísica:</strong> Generació de l'índex normalitzat de vegetació NDVI = (NIR - RED) / (NIR + RED). Aplicació de llindar quantitatiu biofísic (NDVI &gt; 0.30) per aïllar la biomassa vegetal activa real davant l'asfalt, formigó i els turons rocosos inerts. Generació addicional de versió re-mostrejada a 5.0m mitjançant convolució bicúbica.</span>
-            <span data-lang="en"><strong>Phase 2: NDVI Computation & Biophysical Thresholding:</strong> Calculation of Normalized Difference Vegetation Index: NDVI = (NIR - Red) / (NIR + Red). Implementation of a biophysical threshold (NDVI &gt; 0.30) to delineate active photosynthetic biomass against asphalt, concrete, and hyper-arid barren slopes. Additional generation of a 5m resampled GeoTIFF via bicubic convolution.</span>
-            <span data-lang="ja"><strong>フェーズ2：NDVI算出とバイオフィジカル閾値処理：</strong> NDVI = (NIR - Red) / (NIR + Red) を画素単位で算出。不活性なアスファルト、コンクリート、岩石砂漠斜面と真の光合成バイオマスを厳密に分離するため、閾値（NDVI &gt; 0.30）を適用。さらにバイキュービック補間による5mメッシュ高精細版GeoTIFFを生成。</span>
+            <span data-lang="es"><strong>Cálculo de NDVI:</strong> Procesamiento en Python (<code>rasterio</code>, <code>geopandas</code>) a partir de las bandas B04 (Rojo, 665 nm) y B08 (NIR, 842 nm) a 10 m de resolución nativa: <code>NDVI = (B08 - B04) / (B08 + B04)</code>.</span>
+            <span data-lang="ca"><strong>Càlcul de NDVI:</strong> Processament en Python (<code>rasterio</code>, <code>geopandas</code>) a partir de les bandes B04 (Vermell, 665 nm) i B08 (NIR, 842 nm) a 10 m de resolució nativa: <code>NDVI = (B08 - B04) / (B08 + B04)</code>.</span>
+            <span data-lang="en"><strong>NDVI calculation:</strong> Processed in Python (<code>rasterio</code>, <code>geopandas</code>) using bands B04 (Red, 665 nm) and B08 (NIR, 842 nm) at native 10 m resolution: <code>NDVI = (B08 - B04) / (B08 + B04)</code>.</span>
+            <span data-lang="ja"><strong>NDVI算出：</strong>Python（<code>rasterio</code>, <code>geopandas</code>）を用い、解像度10mのバンド4（赤：665nm）とバンド8（近赤外：842nm）から <code>NDVI = (B08 - B04) / (B08 + B04)</code> を計算。</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Umbralización y sistema de coordenadas:</strong> Clasificación binaria y por rangos aplicando el umbral <code>NDVI &gt; 0.30</code> para separar cobertura vegetal activa de suelo inerte y laderas áridas. Todos los datos se proyectaron a <strong>WGS 84 / UTM Zona 18S (EPSG:32718)</strong>.</span>
+            <span data-lang="ca"><strong>Llindarització i sistema de coordenades:</strong> Classificació binària i per rangs aplicant el llindar <code>NDVI &gt; 0.30</code> per separar cobertura vegetal activa de sòl inert i carenes àrides. Totes les dades es van projectar a <strong>WGS 84 / UTM Zona 18S (EPSG:32718)</strong>.</span>
+            <span data-lang="en"><strong>Thresholding &amp; CRS:</strong> Vegetation extraction using <code>NDVI &gt; 0.30</code> to separate active vegetation from built-up surfaces and bare slopes. All layers were aligned in <strong>WGS 84 / UTM Zone 18S (EPSG:32718)</strong>.</span>
+            <span data-lang="ja"><strong>閾値処理と座標系：</strong>不活性な舗装面・乾燥斜面から植生域を分離するため <code>NDVI &gt; 0.30</code> を適用。全レイヤを <strong>WGS 84 / UTM Zone 18S（EPSG:32718）</strong> に統一。</span>
           </li>
         </ul>
 
-        <div class="project-figure">
-          <img src="../images/fig2_la_molina_true_color.png" alt="Figura 2: Composición Color Verdadero Sentinel-2 RGB" loading="lazy">
-          <p class="figure-caption">
-            <span data-lang="es">Figura 2: Composición en color verdadero (True Color RGB 4-3-2) del Distrito de La Molina tras el recorte territorial. Se evidencia el marcado contraste entre el valle urbanizado bajo riego y las laderas desérticas hiperáridas circundantes.</span>
-            <span data-lang="ca">Figura 2: Composició en color veritable (True Color RGB 4-3-2) del Districte de La Molina després del retall territorial. S'evidencia el marcat contrast entre la vall urbanitzada sota reg i les carenes desèrtiques hiperàrides circumdants.</span>
-            <span data-lang="en">Figure 2: True Color (RGB 4-3-2) composition of La Molina district post-clipping. Notice the acute visual boundary between the irrigated urban valley and the barren arid Andean foothills.</span>
-            <span data-lang="ja">図2：Sentinel-2トゥルーカラー合成画像（RGB 4-3-2）。人工的な散水によって維持される谷底の市街地と、それを取り囲む完全な乾燥岩石山肌との激しい環境コントラストが明瞭に現れています。</span>
-          </p>
+        <div class="slide-container">
+          <img src="../images/projects/la-molina-ndvi/la_molina_true_color_web.jpg" alt="Composición Color Verdadero Sentinel-2 RGB 4-3-2 — La Molina" class="slide-image" loading="lazy">
+          <div class="slide-caption">
+            <span data-lang="es"><strong>Figura 2:</strong> Composición en color verdadero (Sentinel-2 RGB 4-3-2) del 14 de febrero de 2024 con el límite administrativo del distrito (EPSG:32718).</span>
+            <span data-lang="ca"><strong>Figura 2:</strong> Composició en color veritable (Sentinel-2 RGB 4-3-2) del 14 de febrer de 2024 amb el límit administratiu del districte (EPSG:32718).</span>
+            <span data-lang="en"><strong>Figure 2:</strong> True color Sentinel-2 composite (RGB 4-3-2) from February 14, 2024, overlaid with the district administrative boundary (EPSG:32718).</span>
+            <span data-lang="ja"><strong>図2：</strong>2024年2月14日観測の Sentinel-2 トゥルーカラー画像（RGB 4-3-2）と行政界（EPSG:32718）。</span>
+          </div>
         </div>
       </section>
 
-      <!-- Section 3: Key Results: NDVI Spatial Distribution -->
+      <!-- Section 4: Measured Results & Comparison with Public Records -->
       <section class="project-section">
         <h2>
-          <span data-lang="es">Resultados: NDVI y Cobertura Vegetal Real</span>
-          <span data-lang="ca">Resultats: NDVI i Cobertura Vegetal Real</span>
-          <span data-lang="en">Key Results: NDVI & Real Green Biomass</span>
-          <span data-lang="ja">分析結果：NDVI分布と実質緑地バイオマスの空間構造</span>
+          <span data-lang="es">Resultados y Contraste con Registros Públicos</span>
+          <span data-lang="ca">Resultats i Contrast amb Registres Públics</span>
+          <span data-lang="en">Measured Results &amp; Public Data Comparison</span>
+          <span data-lang="ja">計測結果と公的統計の比較</span>
         </h2>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value">17.44%</div>
-            <div class="stat-label">
-              <span data-lang="es">Cobertura verde total distrito (7.92 km²)</span>
-              <span data-lang="ca">Cobertura verda total districte (7.92 km²)</span>
-              <span data-lang="en">Total District Green Canopy (7.92 km²)</span>
-              <span data-lang="ja">区全体の総緑被率（7.92 km²）</span>
+        <div class="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+          <div style="border: 1px solid #e5e7eb; padding: 1rem; border-radius: 6px;">
+            <div style="font-size: 1.6rem; font-weight: 700;">7.92 km²</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+              <span data-lang="es">Vegetación satelital total (NDVI &gt; 0.30; 17.4% del área)</span>
+              <span data-lang="ca">Vegetació satel·litària total (NDVI &gt; 0.30; 17.4% de l'àrea)</span>
+              <span data-lang="en">Total satellite vegetation (NDVI &gt; 0.30; 17.4% of area)</span>
+              <span data-lang="ja">衛星計測の総植生面積（NDVI &gt; 0.30、全体の17.4%）</span>
             </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">258.3 m²</div>
-            <div class="stat-label">
-              <span data-lang="es">Verde por hab. en Campus UNALM (Agraria)</span>
-              <span data-lang="ca">Verd per hab. a Campus UNALM (Agrària)</span>
-              <span data-lang="en">Green space/capita in UNALM Campus</span>
-              <span data-lang="ja">UNALM農場セクターの一人あたり緑地</span>
+          <div style="border: 1px solid #e5e7eb; padding: 1rem; border-radius: 6px;">
+            <div style="font-size: 1.6rem; font-weight: 700;">1.55 km²</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+              <span data-lang="es">Áreas verdes de uso público (Municipalidad de La Molina)</span>
+              <span data-lang="ca">Àrees verdes d'ús públic (Municipalidad de La Molina)</span>
+              <span data-lang="en">Public green space total (Municipality of La Molina)</span>
+              <span data-lang="ja">区管理の公共利用緑地（ラ・モリーナ区役所）</span>
             </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">21.9 m²</div>
-            <div class="stat-label">
-              <span data-lang="es">Verde por hab. en Santa Patricia (Total)</span>
-              <span data-lang="ca">Verd per hab. a Santa Patricia (Total)</span>
-              <span data-lang="en">Total green/capita in Santa Patricia</span>
-              <span data-lang="ja">サンタ・パトリシアの一人あたり総緑地</span>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">&lt; 6.0 m²</div>
-            <div class="stat-label">
-              <span data-lang="es">Verde PÚBLICO real por hab. en Santa Patricia</span>
-              <span data-lang="ca">Verd PÚBLIC real per hab. a Santa Patricia</span>
-              <span data-lang="en">Real PUBLIC green/capita in Santa Patricia</span>
-              <span data-lang="ja">サンタ・パトリシアの「公有街区公園」緑地</span>
+          <div style="border: 1px solid #e5e7eb; padding: 1rem; border-radius: 6px;">
+            <div style="font-size: 1.6rem; font-weight: 700;">10.0 m²/hab</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+              <span data-lang="es">Ratio oficial de área verde urbana (MINAM / SINIA 2023)</span>
+              <span data-lang="ca">Ràtio oficial d'àrea verda urbana (MINAM / SINIA 2023)</span>
+              <span data-lang="en">Official urban green space per capita (MINAM / SINIA 2023)</span>
+              <span data-lang="ja">公式都市緑地面積（MINAM / SINIA 2023年報）</span>
             </div>
           </div>
         </div>
 
-        <p data-lang="es">
-          El mapa ráster de NDVI revela una estructura espacial altamente segregada. La biomasa vegetal activa (NDVI &gt; 0.3) alcanza 7.92 km², concentrándose de forma masiva en tres tipologías territoriales: los campos experimentales y campos de cultivo de la <strong>Universidad Nacional Agraria La Molina (UNALM)</strong> (NDVI 0.50 - 0.72), las canchas de golf del <strong>Country Club La Rinconada</strong> y <strong>El Planicie</strong> (NDVI &gt; 0.60), y las extensas parcelas residenciales unifamiliares con jardines regados intensivamente.
-        </p>
-        <p data-lang="ca">
-          El mapa ràster de NDVI revela una estructura espacial altament segregada. La biomassa vegetal activa (NDVI &gt; 0.3) arriba a 7.92 km², concentrant-se de manera massiva en tres tipologies territorials: els camps experimentals i de conreu de la <strong>Universitat Nacional Agrària La Molina (UNALM)</strong> (NDVI 0.50 - 0.72), els camps de golf del <strong>Country Club La Rinconada</strong> i <strong>El Planicie</strong> (NDVI &gt; 0.60), i les extenses parcel·les residencials unifamiliars amb jardins regats intensivament.
-        </p>
-        <p data-lang="en">
-          The NDVI raster reveals a deeply fractured spatial morphology. Active green vegetation (NDVI &gt; 0.30) spans 7.92 km², heavily concentrated within three discrete spatial typologies: the extensive experimental fields of the <strong>National Agrarian University (UNALM)</strong> (NDVI 0.50 - 0.72), elite private golf courses (<strong>Country Club La Rinconada</strong> and <strong>La Planicie</strong>, NDVI &gt; 0.60), and affluent single-family mansions featuring lavish, water-intensive private gardens.
-        </p>
-        <p data-lang="ja">
-          NDVIラスター解析の結果、極めて強い空間的偏在が明らかになりました。実質的な緑被（NDVI &gt; 0.30）は区全体で 7.92 km²（面積比 17.44%）存在しますが、その大部分は3つの特定空間に集中しています：①<strong>ラ・モリーナ国立農業大学（UNALM）</strong>の広大な実験農場・圃場（NDVI 0.50〜0.72）、②<strong>リンコナーダおよびラ・プラニシエのカントリークラブ</strong>（ゴルフ場の芝生：NDVI &gt; 0.60）、③高級戸建て住宅街の大規模プライベートガーデンです。
+        <p>
+          <span data-lang="es">
+            A partir del procesamiento de la imagen Sentinel-2, la superficie con vegetación activa (<code>NDVI &gt; 0.30</code>) dentro del límite analizado alcanza <strong>7.92 km²</strong> (17.4% del área). Espacialmente, los parches más continuos corresponden al campus agrícola de la Universidad Nacional Agraria La Molina (UNALM), campos de golf y urbanizaciones de baja densidad con jardines privados. En el entorno de Santa Patricia (★), la cobertura vegetal se distribuye en parques vecinales pequeños y arbolado puntual entre manzanas residenciales.
+          </span>
+          <span data-lang="ca">
+            A partir del processament de la imatge Sentinel-2, la superfície amb vegetació activa (<code>NDVI &gt; 0.30</code>) dins del límit analitzat arriba a <strong>7.92 km²</strong> (17.4% de l'àrea). Espacialment, les masses més contínues corresponen al campus agrícola de la Universitat Nacional Agrària La Molina (UNALM), camps de golf i urbanitzacions de baixa densitat amb jardins privats. A l'entorn de Santa Patricia (★), la cobertura vegetal es distribueix en parcs veïnals petits i arbrat puntual entre illes residencials.
+          </span>
+          <span data-lang="en">
+            From the Sentinel-2 raster, active vegetation (<code>NDVI &gt; 0.30</code>) covers <strong>7.92 km²</strong> (17.4% of the analyzed area). Spatially, the largest continuous green patches correspond to the UNALM agricultural campus, private golf courses, and low-density residential neighborhoods with private gardens. Around Santa Patricia (★), vegetation appears in smaller neighborhood parks and isolated street trees within a denser residential grid.
+          </span>
+          <span data-lang="ja">
+            Sentinel-2 の解析では、対象範囲内の植生域（<code>NDVI &gt; 0.30</code>）は <strong>7.92 km²</strong>（17.4%）でした。まとまった植生は主に国立農業大学（UNALM）の農場、ゴルフ場、低密度住宅地の私有庭園に分布しています。一方、★印のある Santa Patricia 周辺では、植生は小規模な街区公園や街路樹に点在しています。
+          </span>
         </p>
 
-        <div class="project-figure">
-          <img src="../images/fig3_la_molina_ndvi.png" alt="Figura 3: Mapa de NDVI de La Molina" loading="lazy">
-          <p class="figure-caption">
-            <span data-lang="es">Figura 3: Mapa del Índice NDVI de La Molina (Febrero 2024). Los tonos verdes intensos revelan los núcleos agrícolas y recreativos cerrados, mientras que las calles urbanas consolidadas y las laderas áridas permanecen en valores próximos a cero.</span>
-            <span data-lang="ca">Figura 3: Mapa de l'Índex NDVI de La Molina (Febrer 2024). Els tons verds intensos revelen els nuclis agrícoles i recreatius tancats, mentre que els carrers urbans consolidats i les carenes àrides romanen en valors propers a zero.</span>
-            <span data-lang="en">Figure 3: NDVI Map of La Molina (February 2024). Deep greens pinpoint restricted agrarian research grounds and private golf clubs, while dense residential streetscapes and barren Andean slopes linger near zero.</span>
-            <span data-lang="ja">図3：ラ・モリーナ区のNDVI分布マップ（2024年2月）。濃い緑色はアクセスが制限された大学農場や会員制ゴルフクラブに集中しており、一般住宅街の道路網や周囲の岩石斜面はゼロ近傍（赤〜黄）にとどまります。</span>
-          </p>
+        <p>
+          <span data-lang="es">
+            Al contrastar este resultado con los registros oficiales, el Ministerio del Ambiente (MINAM / SINIA, Anuario Estadístico 2023) reporta <strong>10.0 m²/hab</strong> de área verde urbana para La Molina, mientras que la Municipalidad Distrital registra aproximadamente <strong>1,547,568 m² (1.55 km², ~10.18 m²/hab)</strong> de áreas verdes de uso público —cifra que incluye parques, bermas centrales y laterales, óvalos y triángulos viales (adicionalmente se contabilizan ~20–22 ha del Parque Ecológico). Es decir, el verde público gestionado por el municipio representa cerca del <strong>20%</strong> de la vegetación total detectada por satélite, mientras que el ~80% restante corresponde a terrenos institucionales, clubes y jardines privados.
+          </span>
+          <span data-lang="ca">
+            En contrastar aquest resultat amb els registres oficials, el Ministeri de l'Ambient (MINAM / SINIA, Anuari Estadístic 2023) reporta <strong>10.0 m²/hab</strong> d'àrea verda urbana per a La Molina, mentre que la Municipalitat Districtal registra aproximadament <strong>1,547,568 m² (1.55 km², ~10.18 m²/hab)</strong> d'àrees verdes d'ús públic —xifra que inclou parcs, vorals centrals i laterals, rotondes i triangles viaris (addicionalment es comptabilitzen ~20–22 ha del Parc Ecològic). És a dir, el verd públic gestionat pel municipi representa prop del <strong>20%</strong> de la vegetació total detectada per satèl·lit, mentre que el ~80% restant correspon a terrenys institucionals, clubs i jardins privats.
+          </span>
+          <span data-lang="en">
+            Comparing this against public records, Peru's Ministry of Environment (MINAM / SINIA 2023) reports <strong>10.0 m²/capita</strong> of urban green space for La Molina, and the District Municipality records roughly <strong>1,547,568 m² (1.55 km², ~10.18 m²/capita)</strong> of public green areas—a figure that includes parks, road medians (<em>bermas</em>), roundabouts, and traffic islands (with ~20–22 ha of the Ecological Park counted separately). Thus, municipal public green space accounts for roughly <strong>20%</strong> of the total vegetation detected by satellite, while the remaining ~80% consists of university grounds, private clubs, and residential gardens.
+          </span>
+          <span data-lang="ja">
+            公的統計と比較すると、ペルー環境省（MINAM / SINIA 2023年統計年報）の公式値は <strong>10.0 m²/人</strong>、ラ・モリーナ区役所の管理データでは公共利用緑地が <strong>約 1,547,568 m²（約 1.55 km²、約 10.18 m²/人）</strong> とされています（公園に加え、道路の中央分離帯・路側植樹帯・ロータリー等を含む。別途 Parque Ecológico 約20〜22 ha を計上する場合あり）。すなわち、衛星で観測された緑全体（7.92 km²）のうち、区管理の公共緑地は<strong>約 20%</strong>にあたり、残り約 80% は大学敷地やゴルフ場、私有庭園などの非公共エリアとなります。
+          </span>
+        </p>
+
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          <span data-lang="es">
+            <em>Nota sobre estándares de referencia:</em> En planificación urbana suele citarse una referencia de 9–10 m²/hab de área verde. Por su parte, la recomendación oficial de la Oficina Regional de la OMS para Europa (2016) se expresa en términos de accesibilidad: disponer de al menos 0.5 ha de espacio verde público a una distancia lineal máxima de 300 m del domicilio.
+          </span>
+          <span data-lang="ca">
+            <em>Nota sobre estàndards de referència:</em> En planificació urbana se sol citar una referència de 9–10 m²/hab d'àrea verda. Per la seva banda, la recomanació oficial de l'Oficina Regional de l'OMS per a Europa (2016) s'expressa en termes d'accessibilitat: disposar d'almenys 0.5 ha d'espai verd públic a una distància lineal màxima de 300 m del domicili.
+          </span>
+          <span data-lang="en">
+            <em>Note on benchmarks:</em> Urban planning literature frequently cites a benchmark of 9–10 m²/capita. Officially, the WHO Regional Office for Europe (2016) recommends an accessibility criterion: at least 0.5 ha of public green space within a 300 m linear distance of every residence.
+          </span>
+          <span data-lang="ja">
+            <em>基準に関する補足：</em> 都市計画分野では1人あたり 9〜10 m² が目安として広く引用されます。一方、WHO欧州地域事務局（2016）の公式推奨基準はアクセス性に基づく指標で、「自宅から直線 300 m 以内に 0.5 ha 以上の公共緑地があること」とされています。
+          </span>
+        </p>
+
+        <div class="slide-container">
+          <img src="../images/projects/la-molina-ndvi/la_molina_ndvi_classes_web.jpg" alt="Clasificación por Umbrales NDVI — La Molina" class="slide-image" loading="lazy">
+          <div class="slide-caption">
+            <span data-lang="es"><strong>Figura 3:</strong> Clasificación por umbrales NDVI (&le; 0.30, 0.30–0.45 y &gt; 0.45) en La Molina (EPSG:32718).</span>
+            <span data-lang="ca"><strong>Figura 3:</strong> Classificació per llindars NDVI (&le; 0.30, 0.30–0.45 i &gt; 0.45) a La Molina (EPSG:32718).</span>
+            <span data-lang="en"><strong>Figure 3:</strong> NDVI threshold classification (&le; 0.30, 0.30–0.45, and &gt; 0.45) across La Molina (EPSG:32718).</span>
+            <span data-lang="ja"><strong>図3：</strong>ラ・モリーナ区における NDVI 閾値区分（0.30以下、0.30〜0.45、0.45超、EPSG:32718）。</span>
+          </div>
         </div>
-
-        <div class="project-figure">
-          <img src="../images/fig4_la_molina_discrepancia.png" alt="Figura 4: Categorización de Cobertura Vegetal y Grado de Consolidación" loading="lazy">
-          <p class="figure-caption">
-            <span data-lang="es">Figura 4: Categorización biofísica del suelo: verde denso consolidado (UNALM, golf y parques centrales), arbolado residencial disperso (NDVI 0.30-0.45) y superficies inertes/urbanas.</span>
-            <span data-lang="ca">Figura 4: Categorització biofísica del sòl: verd dens consolidat (UNALM, golf i parcs centrals), arbrat residencial dispers (NDVI 0.30-0.45) i superfícies inerts/urbanes.</span>
-            <span data-lang="en">Figure 4: Biophysical land categorization: dense consolidated canopy (UNALM, golf courses, major parks), dispersed residential greenery (NDVI 0.30-0.45), and impervious/arid substrate.</span>
-            <span data-lang="ja">図4：土地被覆のバイオフィジカル区分：高密度成熟緑地（大学農場・ゴルフ場・主要公園）、分散型住宅地緑陰（NDVI 0.30〜0.45）、および不活性舗装面・乾燥斜面。</span>
-          </p>
-        </div>
-      </section>
-
-      <!-- Section 4: Municipal & Sector Breakdown: WHO 10 m2 standard -->
-      <section class="project-section">
-        <h2>
-          <span data-lang="es">Análisis Sectorial: La Desigualdad Verde y el Estándar OMS de 10 m²/hab</span>
-          <span data-lang="ca">Anàlisi Sectorial: La Desigualtat Verda i l'Estàndard OMS de 10 m²/hab</span>
-          <span data-lang="en">Sector Breakdown: Green Inequality & The WHO 10 m² Standard</span>
-          <span data-lang="ja">セクター別分析：緑地格差とWHO「住民1人あたり10m²」基準の検証</span>
-        </h2>
-
-        <p data-lang="es">
-          La Organización Mundial de la Salud (OMS) estipula un umbral de referencia de <strong>mínimo 10 m² de espacio verde accesible por habitante</strong> en entornos urbanos. Al cruzar la cobertura vegetal real (NDVI &gt; 0.3) con las poblaciones censales del INEI en los 6 sectores vecinales, se revela la <em>falacia estadística</em> del promedio municipal:
-        </p>
-        <p data-lang="ca">
-          L'Organització Mundial de la Salut (OMS) estipula un llindar de referència de <strong>mínim 10 m² d'espai verd accessible per habitant</strong> en entorns urbans. En creuar la cobertura vegetal real (NDVI &gt; 0.3) amb les poblacions censals de l'INEI en els 6 sectors veïnals, es revela la <em>fal·làcia estadística</em> de la mitjana municipal:
-        </p>
-        <p data-lang="en">
-          The World Health Organization (WHO) establishes an urban benchmark of <strong>at least 10 m² of accessible green space per inhabitant</strong>. By integrating actual satellite biomass (NDVI &gt; 0.30) with INEI census figures across La Molina's 6 neighborhood sectors, the analysis unmasks the <em>statistical fallacy</em> of the district-wide average:
-        </p>
-        <p data-lang="ja">
-          世界保健機関（WHO）は、都市住民1人あたり<strong>最低10m²のアクセス可能な都市緑地</strong>の確保を提言しています。本研究において、実質緑被ラスター（NDVI &gt; 0.30）とINEI（ペルー国家統計情報庁）のセンサス人口データをセクター別に空間結合したところ、区全体の公称平均値に隠された「統計の罠」が浮き彫りになりました：
-        </p>
-
-        <div class="project-figure">
-          <img src="../images/fig5_la_molina_verde_urbano.png" alt="Figura 5: Distribución Espacial del Verde Urbano Real por Sectores Vecinales" loading="lazy">
-          <p class="figure-caption">
-            <span data-lang="es">Figura 5: Superposición del verde real sobre la trama urbana y los sectores de La Molina. Se comprueba la asimetría entre sectores densos residenciales y zonas de baja densidad con alta dotación privada.</span>
-            <span data-lang="ca">Figura 5: Superposició del verd real sobre la trama urbana i els sectors de La Molina. Es comprova l'asimetria entre sectors densos residencials i zones de baixa densitat amb alta dotació privada.</span>
-            <span data-lang="en">Figure 5: Overlay of real vegetation upon urban fabric and neighborhood sectors. Notice the sharp contrast between dense middle-class quarters and low-density enclaves with restricted private luxury greenery.</span>
-            <span data-lang="ja">図5：市街地骨格とセクター界に重ね合わせた実質植生分布。中高密度の住宅街（サンタ・パトリシア等）と、広大な私有緑地を持つ低密度住宅地区との激しい空間的非対称性が実証されます。</span>
-          </p>
-        </div>
-
-        <div class="project-figure">
-          <img src="../images/fig6_la_molina_tabla_indicador.png" alt="Figura 6: Tabla e Indicador Comparativo del Estándar de 10 m2/hab" loading="lazy">
-          <p class="figure-caption">
-            <span data-lang="es">Figura 6: Indicador comparativo sectorial del estándar OMS de 10 m²/hab. Mientras Rinconada y UNALM distorsionan el promedio con más de 170 m²/hab, en Santa Patricia el verde público real accesible desciende por debajo de los 6 m²/hab.</span>
-            <span data-lang="ca">Figura 6: Indicador comparatiu sectorial de l'estàndard OMS de 10 m²/hab. Mentre Rinconada i UNALM distorsionen la mitjana amb més de 170 m²/hab, a Santa Patricia el verd públic real accessible descendeix per sota dels 6 m²/hab.</span>
-            <span data-lang="en">Figure 6: Sector-level comparative assessment against the WHO 10 m²/capita benchmark. While Rinconada and UNALM inflate the mean well beyond 170 m², real publicly accessible parkland in Santa Patricia plunges below 6 m²/capita.</span>
-            <span data-lang="ja">図6：セクター別WHO 10m²基準の比較チャートおよび詳細評価表。リンコナーダや大学農場が170〜250m²/人と極端な値を記録して区の平均値を押し上げる一方、サンタ・パトリシアにおける真の公有街区公園は6m²/人未満へと急減します。</span>
-          </p>
-        </div>
-      </section>
-
-      <!-- Section 5: Conclusions & Planning Recommendations -->
-      <section class="project-section">
-        <h2>
-          <span data-lang="es">Conclusiones y Recomendaciones de Planificación</span>
-          <span data-lang="ca">Conclusions i Recomanacions de Planificació</span>
-          <span data-lang="en">Conclusions & Urban Planning Recommendations</span>
-          <span data-lang="ja">結論および都市計画・気候適応への提言</span>
-        </h2>
-
-        <p data-lang="es">
-          Los hallazgos satelitales demuestran que La Molina padece de una marcada <strong>injusticia ambiental y desigualdad verde</strong>. Aunque el distrito ostenta nominalmente una ratio superior a 50 m²/hab, este volumen se sustenta en recintos amurallados y riego de alta intensidad económica. En sectores consolidados de clase media como <strong>Santa Patricia (Calle Guatemala)</strong>, donde reside la mayor concentración poblacional (43,500 habitantes), la dotación de parques públicos de proximidad es crítica e insuficiente frente al estrés térmico veraniego. Se formulan tres directrices clave de planificación:
-        </p>
-        <p data-lang="ca">
-          Les troballes satel·litàries demostren que La Molina pateix d'una marcada <strong>injustícia ambiental i desigualtat verda</strong>. Tot i que el districte ostenta nominalment una ràtio superior a 50 m²/hab, aquest volum se sustenta en recintes emmurallats i reg d'alta intensitat econòmica. En sectors consolidats de classe mitjana com <strong>Santa Patricia (Carrer Guatemala)</strong>, on resideix la major concentració poblacional (43,500 habitants), la dotació de parcs públics de proximitat és crítica i insuficient davant l'estrès tèrmic estival. Es formulen tres directrius clau de planificació:
-        </p>
-        <p data-lang="en">
-          The satellite findings provide empirical proof of severe <strong>environmental injustice and green inequality</strong> within La Molina. While the municipality nominally celebrates a ratio exceeding 50 m²/capita, this aggregate figure is fundamentally sustained by gated facilities, private golf greens, and elite residential compounds. In dense residential areas like <strong>Santa Patricia (Calle Guatemala)</strong>, home to over 43,500 residents, accessible public park infrastructure is critically insufficient to mitigate urban heat stress. Three planning interventions are proposed:
-        </p>
-        <p data-lang="ja">
-          衛星観測データの実証分析により、ラ・モリーナ区が深刻な<strong>「環境不正義（Environmental Injustice）と緑地格差」</strong>を抱えている実態が証明されました。区全体では公称50m²/人以上の緑地が存在するように見えますが、これは城壁に囲まれた富裕層の私有庭園やゴルフ場、大学農場という「閉ざされたオアシス」によって生み出された虚像です。人口が最も密集する<strong>サンタ・パトリシア（グアテマラ通り周辺：住民43,500人）</strong>では、近隣の公有街区公園は極めて不足しており、真夏の強烈な熱ストレスに対して脆弱な状態にあります。本研究では以下の3つの都市計画的介入を提言します：
-        </p>
-
-        <ol class="recommendations-list">
-          <li>
-            <span data-lang="es"><strong>Red de Corredores Verdes y Riego Tratado:</strong> Crear ejes de arbolado nativo de bajo consumo hídrico (algarrobos, molles, huaranhuays) a lo largo de las avenidas Javier Prado Este, La Molina y Flora Tristán, alimentados por la reutilización de aguas residuales tratadas (aguas grises).</span>
-            <span data-lang="ca"><strong>Xarxa de Corredors Verds i Reg Tractat:</strong> Crear eixos d'arbrat autòcton de baix consum hídric (garrofers, molles, huaranhuays) al llarg de les avingudes Javier Prado Este, La Molina i Flora Tristán, alimentats per la reutilització d'aigües residuals tractades (aigües grises).</span>
-            <span data-lang="en"><strong>Xerophytic Green Corridors & Treated Water Irrigation:</strong> Establish ecological tree canopy corridors utilizing drought-tolerant native species (Prosopis pallida, Schinus molle, Tecoma stans) along major avenues (Javier Prado Este, La Molina, Flora Tristán), sustained via treated municipal wastewater.</span>
-            <span data-lang="ja"><strong>乾燥適応型グリーン回廊と処理水灌水網の整備：</strong> ハビエル・プラド・エステ通りやフローラ・トリスタン通り沿いに、極低水消費の在来乾燥耐性樹種（アルガロボ、モジェ等）による緑陰回廊を形成し、下水再生処理水（中水道）を活用した持続可能な散水インフラを構築する。</span>
-          </li>
-          <li>
-            <span data-lang="es"><strong>Apertura Cívica y Refugios Climáticos:</strong> Establecer convenios urbanísticos con la UNALM para permitir el acceso peatonal regulado de los vecinos de Santa Patricia y Mayorazgo a franjas perimetrales de su campus como <em>Refugios Climáticos</em> urbanos.</span>
-            <span data-lang="ca"><strong>Obertura Cívica i Refugis Climàtics:</strong> Establir convenis urbanístics amb la UNALM per permetre l'accés de vianants regulat dels veïns de Santa Patricia i Mayorazgo a franges perimetrals del seu campus com a <em>Refugis Climàtics</em> urbans.</span>
-            <span data-lang="en"><strong>Civic Openings & Urban Climate Shelters:</strong> Negotiate municipal-academic partnerships with UNALM to open perimeter zones of the agricultural campus as public <em>Climate Shelters</em> and botanical parks for neighboring residents of Santa Patricia.</span>
-            <span data-lang="ja"><strong>大学敷地外縁の開放と気候シェルター（Refugis Climàtics）化：</strong> 隣接するUNALM農科大学と行政協定を結び、サンタ・パトリシアやマヨラスゴの住民が日常的に利用できるようキャンパス外周部を遊歩道・植物園・「都市気候シェルター」として段階的に開放する。</span>
-          </li>
-          <li>
-            <span data-lang="es"><strong>Renaturalización de Espacios Residuales en Santa Patricia:</strong> Transformar bermas centrales, esquinas viales y losas deportivas de concreto en micro-bosques urbanos (método Miyawaki adaptado a costa árida) que reduzcan la temperatura superficial.</span>
-            <span data-lang="ca"><strong>Renaturalització d'Espais Residuals a Santa Patricia:</strong> Transformar vorals centrals, xamfrans viaris i pistes esportives de formigó en micro-boscos urbans (mètode Miyawaki adaptat a costa àrida) que redueixin la temperatura superficial.</span>
-            <span data-lang="en"><strong>Renaturalization of Residual Urban Spaces in Santa Patricia:</strong> Convert wide central medians, street setbacks, and barren asphalt sport slabs into micro-urban xerophytic pocket forests (adapted Miyawaki method) to mitigate localized microclimatic heat.</span>
-            <span data-lang="ja"><strong>サンタ・パトリシア内の遊休・残余空間の再自然化：</strong> 道路の中央分離帯、交差点のデッドスペース、照り返しの激しいコンクリート運動広場を、乾燥気候適応型のマイクロフォレスト（宮脇方式）へと転換し、地表面温度の低減を図る。</span>
-          </li>
-        </ol>
       </section>
 
     </article>
 
-    <!-- Sidebar: Technical Spec Sheet -->
+    <!-- Sidebar Technical Information -->
     <aside class="project-sidebar">
-      <div class="sidebar-block">
-        <h3 class="sidebar-title">
+      <div class="sidebar-card">
+        <h3 class="font-serif">
           <span data-lang="es">Ficha Técnica</span>
           <span data-lang="ca">Fitxa Tècnica</span>
           <span data-lang="en">Technical Spec Sheet</span>
           <span data-lang="ja">テクニカルシート</span>
         </h3>
-        <ul class="spec-list">
-          <li>
-            <span class="spec-label">
-              <span data-lang="es">Software:</span>
-              <span data-lang="ca">Programari:</span>
-              <span data-lang="en">Software:</span>
-              <span data-lang="ja">使用ソフト：</span>
-            </span>
-            <span class="spec-value">QGIS 3.x / Python (Rasterio, GeoPandas)</span>
-          </li>
-          <li>
-            <span class="spec-label">
-              <span data-lang="es">Fuentes de Datos:</span>
-              <span data-lang="ca">Fonts de Dades:</span>
-              <span data-lang="en">Data Sources:</span>
-              <span data-lang="ja">データソース：</span>
-            </span>
-            <span class="spec-value">Copernicus Sentinel-2 L2A, INEI Censo Nacional, OpenStreetMap, Municipalidad de La Molina</span>
-          </li>
-          <li>
-            <span class="spec-label">
-              <span data-lang="es">Resolución:</span>
-              <span data-lang="ca">Resolució:</span>
-              <span data-lang="en">Resolution:</span>
-              <span data-lang="ja">空間解像度：</span>
-            </span>
-            <span class="spec-value">10m (Nativa) / 5m (Re-muestreada)</span>
-          </li>
-          <li>
-            <span class="spec-label">
-              <span data-lang="es">Área de Estudio:</span>
-              <span data-lang="ca">Àrea d'Estudi:</span>
-              <span data-lang="en">Study Area:</span>
-              <span data-lang="ja">対象範囲：</span>
-            </span>
-            <span class="spec-value">48.82 km² (147,700 hab.)</span>
-          </li>
-          <li>
-            <span class="spec-label">
-              <span data-lang="es">Fecha Satélite:</span>
-              <span data-lang="ca">Data Satèl·lit:</span>
-              <span data-lang="en">Imagery Date:</span>
-              <span data-lang="ja">観測時期：</span>
-            </span>
-            <span class="spec-value">14 de febrero de 2024 (Nubosidad 0.0%)</span>
-          </li>
-          <li>
-            <span class="spec-label">
-              <span data-lang="es">Enfoque:</span>
-              <span data-lang="ca">Enfocament:</span>
-              <span data-lang="en">Focus:</span>
-              <span data-lang="ja">研究焦点：</span>
-            </span>
-            <span class="spec-value">Justicia Ambiental y Urbanismo Desértico</span>
-          </li>
-        </ul>
-      </div>
 
-      <div class="sidebar-block">
-        <h3 class="sidebar-title">
-          <span data-lang="es">Proyectos Relacionados</span>
-          <span data-lang="ca">Projectes Relacionats</span>
-          <span data-lang="en">Related Projects</span>
-          <span data-lang="ja">関連プロジェクト</span>
-        </h3>
-        <ul class="related-projects-list">
+        <ul class="sidebar-bullets">
           <li>
-            <a href="barcelona-raster-analysis.html">
-              <span data-lang="es">Taller de Análisis Ráster: AMB (Barcelona)</span>
-              <span data-lang="ca">Taller d'Anàlisi Ràster: AMB (Barcelona)</span>
-              <span data-lang="en">Raster Analysis Workshop: Barcelona AMB</span>
-              <span data-lang="ja">ラスター空間解析：バルセロナ大都市圏（AMB）</span>
-            </a>
+            <span data-lang="es"><strong>Ámbito:</strong> Distrito de La Molina, Lima Metropolitana (48.82 km²).</span>
+            <span data-lang="ca"><strong>Àmbit:</strong> Districte de La Molina, Lima Metropolitana (48.82 km²).</span>
+            <span data-lang="en"><strong>Scope:</strong> District of La Molina, Metropolitan Lima (48.82 km²).</span>
+            <span data-lang="ja"><strong>対象地域：</strong>ペルー・リマ市ラ・モリーナ区（48.82 km²）</span>
           </li>
           <li>
-            <a href="campus-nord-climate-adaptation.html">
-              <span data-lang="es">Plan de Adaptación Climática UPC</span>
-              <span data-lang="ca">Pla d'Adaptació Climàtica UPC</span>
-              <span data-lang="en">UPC Climate Adaptation Plan</span>
-              <span data-lang="ja">UPCキャンパス気候適応計画</span>
-            </a>
+            <span data-lang="es"><strong>Sensor:</strong> Sentinel-2 MSI Level-2A (B04 / B08).</span>
+            <span data-lang="ca"><strong>Sensor:</strong> Sentinel-2 MSI Level-2A (B04 / B08).</span>
+            <span data-lang="en"><strong>Sensor:</strong> Sentinel-2 MSI Level-2A (B04 / B08).</span>
+            <span data-lang="ja"><strong>センサー：</strong>Sentinel-2 MSI Level-2A（B04 / B08）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Fecha de imagen:</strong> 14 de febrero de 2024 (nubosidad 0%).</span>
+            <span data-lang="ca"><strong>Data d'imatge:</strong> 14 de febrer de 2024 (nuvolositat 0%).</span>
+            <span data-lang="en"><strong>Imagery Date:</strong> February 14, 2024 (0% cloud cover).</span>
+            <span data-lang="ja"><strong>観測日：</strong>2024年2月14日（雲量0%）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Resolución:</strong> 10 m nativa.</span>
+            <span data-lang="ca"><strong>Resolució:</strong> 10 m nativa.</span>
+            <span data-lang="en"><strong>Resolution:</strong> 10 m native.</span>
+            <span data-lang="ja"><strong>空間解像度：</strong>10 m（ネイティブ）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Software:</strong> QGIS 3.44, Python (Rasterio, GeoPandas).</span>
+            <span data-lang="ca"><strong>Software:</strong> QGIS 3.44, Python (Rasterio, GeoPandas).</span>
+            <span data-lang="en"><strong>Software:</strong> QGIS 3.44, Python (Rasterio, GeoPandas).</span>
+            <span data-lang="ja"><strong>使用ツール：</strong>QGIS 3.44、Python（Rasterio, GeoPandas）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Proyección:</strong> WGS 84 / UTM zone 18S (EPSG:32718).</span>
+            <span data-lang="ca"><strong>Projecció:</strong> WGS 84 / UTM zone 18S (EPSG:32718).</span>
+            <span data-lang="en"><strong>CRS:</strong> WGS 84 / UTM zone 18S (EPSG:32718).</span>
+            <span data-lang="ja"><strong>座標参照系：</strong>WGS 84 / UTM 18S (EPSG:32718)</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Fuentes de datos:</strong></span>
+            <span data-lang="ca"><strong>Fonts de dades:</strong></span>
+            <span data-lang="en"><strong>Data Sources:</strong></span>
+            <span data-lang="ja"><strong>データ出典：</strong></span>
+            <ul style="margin-top: 0.25rem; padding-left: 1rem;">
+              <li>Copernicus / ESA (Sentinel-2 L2A)</li>
+              <li>OpenStreetMap (límites administrativos)</li>
+              <li>MINAM / SINIA (2023) &amp; Municipalidad de La Molina</li>
+            </ul>
           </li>
         </ul>
+
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <a href="../images/projects/la-molina-ndvi/la_molina_ndvi_map_full.png" target="_blank" class="btn-primary" style="display: block; width: 100%; box-sizing: border-box;">
+            <span data-lang="es">Descargar Mapa 300 DPI</span>
+            <span data-lang="ca">Descarregar Mapa 300 DPI</span>
+            <span data-lang="en">Download 300 DPI Map</span>
+            <span data-lang="ja">高解像度マップ（300 DPI）</span>
+          </a>
+        </div>
       </div>
     </aside>
+
   </main>
 
   <!-- Footer -->
   <footer>
-    <div class="footer-container">
-      <p>&copy; 2026 Sana Kamiya. Urban Planning, GIS & Sustainability.</p>
+    <div class="container" style="padding: 0;">
+      <p>&copy; 2026 Sana Kamiya. GIS &amp; Urban Design Portfolio.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../portfolio.html">Portfolio</a>
+      </div>
     </div>
   </footer>
 
