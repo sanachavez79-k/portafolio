@@ -28,8 +28,21 @@
 
   <link rel="stylesheet" href="styles/style.css?v=2.1">
   <script src="js/lang.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.project-card').forEach(card => {
+        const link = card.querySelector('a[href]');
+        if (link) {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            window.location.href = link.getAttribute('href');
+          });
+        }
+      });
+    });
+  </script>
 </head>
-<body class="lang-es">
+<body class="lang-es home-gallery">
 
   <!-- Header & Navigation -->
   <header>
