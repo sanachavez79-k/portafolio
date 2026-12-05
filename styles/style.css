@@ -619,14 +619,14 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 }
 
 .grade-badge {
-  display: inline-block;
-  background-color: var(--accent-sage);
-  color: var(--bg-cream);
-  padding: 0.2rem 0.5rem;
-  font-size: 0.8rem;
-  font-weight: bold;
-  border-radius: 3px;
-  margin-left: 0.5rem;
+  display: block;
+  background: none;
+  color: var(--text-dark);
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 0;
+  margin: 0.25rem 0 0 0;
 }
 
 /* Secondary Block for Other Business Experience */
