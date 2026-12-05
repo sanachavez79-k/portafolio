@@ -54,10 +54,20 @@
           });
         });
       });
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        const link = card.querySelector('a[href]');
+        if (link) {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            window.location.href = link.getAttribute('href');
+          });
+        }
+      });
     });
   </script>
 </head>
-<body class="lang-es">
+<body class="lang-es portfolio-gallery">
 
   <!-- Header & Navigation -->
   <header>
