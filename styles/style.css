@@ -1651,7 +1651,11 @@ body.home-gallery .project-info p,
 body.home-gallery .project-info .project-desc,
 body.home-gallery .project-info .btn-primary,
 body.home-gallery .project-info .project-footer,
-body.home-gallery .project-info .read-more {
+body.home-gallery .project-info .read-more,
+body.home-gallery .project-info .project-cta,
+body.home-gallery .project-info .btn-text,
+body.home-gallery .project-card-content .project-cta,
+body.home-gallery .project-card-content .btn-text {
   display: none !important;
 }
 
