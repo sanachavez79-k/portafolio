@@ -283,29 +283,30 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 
 .filter-container {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  gap: 1.75rem;
+  margin-bottom: 3rem;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .filter-btn {
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-color);
+  background: none;
+  border: none;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 0.5rem 1.2rem;
-  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 400;
+  padding: 0.25rem 0;
   cursor: pointer;
-  transition: all var(--transition-speed) ease;
+  transition: color var(--transition-speed) ease;
 }
 
 .filter-btn:hover,
 .filter-btn.active {
-  background-color: var(--primary-navy);
-  color: var(--bg-cream);
-  border-color: var(--primary-navy);
+  background: none;
+  border: none;
+  color: var(--primary-navy);
+  font-weight: 700;
 }
 
 .project-grid {
@@ -1017,18 +1018,29 @@ footer .footer-links a:hover {
   justify-content: flex-end;
 }
 
-.btn-text, .read-more {
+.project-card .btn-primary,
+.btn-text,
+.read-more {
   display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent-terracotta);
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--primary-navy);
   text-decoration: none;
   transition: color var(--transition-speed) ease;
 }
 
-.btn-text:hover, .read-more:hover {
+.project-card .btn-primary:hover,
+.btn-text:hover,
+.read-more:hover {
+  background: none;
   color: var(--primary-navy);
-  text-decoration: underline;
+  font-weight: 700;
+  text-decoration: none;
+  transform: none;
 }
 
 @media (max-width: 1024px) {
