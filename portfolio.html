@@ -41,6 +41,13 @@
           cards.forEach(card => {
             if (filterValue === 'all' || card.classList.contains(filterValue)) {
               card.style.display = 'flex';
+              const img = card.querySelector('.project-image img');
+              if (img && img.dataset.designImg) {
+                if (!img.dataset.defaultImg) {
+                  img.dataset.defaultImg = img.getAttribute('src');
+                }
+                img.src = (filterValue === 'design') ? img.dataset.designImg : img.dataset.defaultImg;
+              }
             } else {
               card.style.display = 'none';
             }
@@ -159,6 +166,12 @@
         <span data-lang="ca">Mobilitat</span>
         <span data-lang="en">Mobility</span>
         <span data-lang="ja">交通</span>
+      </button>
+      <button class="filter-btn" data-filter="design">
+        <span data-lang="es">Diseño</span>
+        <span data-lang="ca">Disseny</span>
+        <span data-lang="en">Design</span>
+        <span data-lang="ja">デザイン</span>
       </button>
     </div>
 
@@ -571,9 +584,9 @@
       </article>
 
       <!-- Project 2: UPC TFM Sant Adria - Badalona -->
-      <article class="project-card planning vivienda gis">
+      <article class="project-card planning vivienda gis design">
         <div class="project-image">
-          <img src="images/projects/tfm_upc/A1_Planol_AAE_merged_7.png" alt="Plànol AAE Diagnòstic i Vulnerabilitat - Sant Adrià Badalona">
+          <img src="images/projects/tfm_upc/A1_Planol_AAE_merged_7.png" data-design-img="images/projects/tfm_upc/proposal_slides/slide_60.png" alt="Plànol AAE Diagnòstic i Vulnerabilitat - Sant Adrià Badalona">
         </div>
         <div class="project-info">
           <div class="project-card-badges">
@@ -612,9 +625,9 @@
       </article>
 
       <!-- Project 3: Campus Nord Microclimate (ENVI-met) -->
-      <article class="project-card clima planning">
+      <article class="project-card clima planning design">
         <div class="project-image">
-          <img src="images/projects/climate/clim_page_25.png" alt="Microclima Campus Nord ENVI-met">
+          <img src="images/projects/climate/clim_page_25.png" data-design-img="images/projects/climate/clim_slide_47.png" alt="Microclima Campus Nord ENVI-met">
         </div>
         <div class="project-info">
           <div class="project-card-badges">
@@ -694,7 +707,7 @@
       </article>
 
       <!-- Project 5: UB Besòs TFM -->
-      <article class="project-card planning gis">
+      <article class="project-card planning gis design">
         <div class="project-image">
           <img src="images/projects/besos_ub/ub_page_15.png" alt="Diseño Urbano Río Besòs">
         </div>
