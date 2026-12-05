@@ -238,36 +238,31 @@ body.lang-ja .flex-lang[data-lang="ja"] {
   box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.05);
 }
 
-.btn-primary {
+.btn-primary,
+.btn-secondary {
   display: inline-block;
-  background-color: var(--accent-terracotta);
-  color: var(--bg-cream);
-  padding: 0.8rem 1.8rem;
-  font-weight: bold;
-  border-radius: 4px;
-  transition: background-color var(--transition-speed), transform var(--transition-speed);
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-navy);
-  color: var(--bg-cream);
-  transform: translateY(-2px);
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--primary-navy);
+  padding: 0.25rem 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
 }
 
 .btn-secondary {
-  display: inline-block;
-  border: 2px solid var(--primary-navy);
-  color: var(--primary-navy);
-  padding: 0.8rem 1.8rem;
-  font-weight: bold;
-  border-radius: 4px;
-  transition: all var(--transition-speed);
-  margin-left: 1rem;
+  color: var(--text-muted);
+  margin-left: 1.5rem;
 }
 
+.btn-primary:hover,
 .btn-secondary:hover {
-  background-color: var(--primary-navy);
-  color: var(--bg-cream);
+  background: none;
+  color: var(--primary-navy);
+  font-weight: 700;
+  transform: none;
 }
 
 /* Portfolio Grid */
