@@ -130,37 +130,75 @@
         <span data-lang="en">All</span>
         <span data-lang="ja">すべて</span>
       </button>
-      <button class="filter-btn" data-filter="sig">
-        <span data-lang="es">SIG & Teledetección</span>
-        <span data-lang="ca">SIG & Teledetecció</span>
-        <span data-lang="en">GIS & Remote Sensing</span>
-        <span data-lang="ja">GIS・リモートセンシング</span>
+      <button class="filter-btn" data-filter="gis">
+        <span data-lang="es">GIS</span>
+        <span data-lang="ca">GIS</span>
+        <span data-lang="en">GIS</span>
+        <span data-lang="ja">GIS</span>
       </button>
       <button class="filter-btn" data-filter="clima">
-        <span data-lang="es">Clima & Microclima</span>
-        <span data-lang="ca">Clima & Microclima</span>
-        <span data-lang="en">Climate & Microclimate</span>
-        <span data-lang="ja">都市気候・微気候</span>
+        <span data-lang="es">Clima</span>
+        <span data-lang="ca">Clima</span>
+        <span data-lang="en">Climate</span>
+        <span data-lang="ja">気候・環境</span>
       </button>
-      <button class="filter-btn" data-filter="urban">
-        <span data-lang="es">Diseño & Regeneración</span>
-        <span data-lang="ca">Disseny & Regeneració</span>
-        <span data-lang="en">Design & Masterplans</span>
-        <span data-lang="ja">都市デザイン・再生計画</span>
+      <button class="filter-btn" data-filter="planning">
+        <span data-lang="es">Planificación Urbana</span>
+        <span data-lang="ca">Planificació Urbana</span>
+        <span data-lang="en">Urban Planning</span>
+        <span data-lang="ja">都市計画</span>
+      </button>
+      <button class="filter-btn" data-filter="vivienda">
+        <span data-lang="es">Vivienda</span>
+        <span data-lang="ca">Habitatge</span>
+        <span data-lang="en">Housing</span>
+        <span data-lang="ja">住宅</span>
       </button>
       <button class="filter-btn" data-filter="mobility">
-        <span data-lang="es">Movilidad Urbana</span>
-        <span data-lang="ca">Mobilitat Urbana</span>
-        <span data-lang="en">Urban Mobility</span>
-        <span data-lang="ja">交通・モビリティ</span>
+        <span data-lang="es">Movilidad</span>
+        <span data-lang="ca">Mobilitat</span>
+        <span data-lang="en">Mobility</span>
+        <span data-lang="ja">交通</span>
       </button>
     </div>
 
     <!-- Projects Grid (3 Columns) -->
     <div class="project-grid">
 
+      <!-- Project: Sant Andreu Thermal Discomfort (30DayMapChallenge Day 9) -->
+      <article class="project-card gis clima">
+        <div class="project-card-image">
+          <img src="images/projects/sant-andreu-thermal-discomfort/sant_andreu_e6_card.jpg" alt="Desconfort Tèrmic a l'Hivern (E6) — Sant Andreu, Barcelona" loading="lazy">
+        </div>
+        <div class="project-card-content">
+          <div class="project-card-badges">
+            <span class="badge">QGIS 3.44</span>
+            <span class="badge">#30DayMapChallenge · Day 9</span>
+            <span class="badge">Sant Andreu (94 seccions)</span>
+          </div>
+          <h3>
+            <span data-lang="es">Disconfort Térmico en Invierno (E6) y Verano (E7): Sant Andreu, Barcelona</span>
+            <span data-lang="ca">Desconfort Tèrmic a l'Hivern (E6) i a l'Estiu (E7): Sant Andreu, Barcelona</span>
+            <span data-lang="en">Winter (E6) &amp; Summer (E7) Thermal Discomfort: Sant Andreu, Barcelona</span>
+            <span data-lang="ja">冬季（E6）・夏季（E7）の熱的不快感マッピング：Sant Andreu地区（バルセロナ）</span>
+          </h3>
+          <p>
+            <span data-lang="es">Cartografía de los indicadores E6 (invierno: media 102,0) y E7 (verano: media 102,8) en las 94 secciones censales de Sant Andreu (AMB Base 100). Análisis de la relación con el parque edificatorio post-2008, la exposición solar y la cobertura vegetal.</span>
+            <span data-lang="ca">Cartografia dels indicadors E6 (hivern: mitjana 102,0) i E7 (estiu: mitjana 102,8) a les 94 seccions censals de Sant Andreu (AMB Base 100). Anàlisi de la relació amb el parc edificat post-2008, l'exposició solar i la cobertura vegetal.</span>
+            <span data-lang="en">Mapping E6 (winter: mean 102.0) and E7 (summer: mean 102.8) across all 94 census sections in Sant Andreu (AMB Base 100), examining links with post-2008 building stock, solar potential, and vegetation cover.</span>
+            <span data-lang="ja">Sant Andreu地区の全94国勢調査区を対象に、E6（冬：平均 102.0）とE7（夏：平均 102.8、AMB平均=100）をQGISで可視化。2008年以降の断熱建築率・日射条件・緑被不足との関係性を分析。</span>
+          </p>
+          <a href="projects/sant-andreu-thermal-discomfort.html" class="btn-primary" style="margin-top: auto; align-self: flex-start;">
+            <span data-lang="es">Ver Proyecto Completo</span>
+            <span data-lang="ca">Veure Projecte Complet</span>
+            <span data-lang="en">View Project Details</span>
+            <span data-lang="ja">詳細を見る</span>
+          </a>
+        </div>
+      </article>
+
       <!-- Project: La Molina NDVI Raster Analysis -->
-      <article class="project-card sig clima">
+      <article class="project-card gis clima">
         <div class="project-card-image">
           <img src="images/projects/la-molina-ndvi/la_molina_ndvi_card.jpg" alt="Índice de Vegetación (NDVI) — Distrito de La Molina, Lima" loading="lazy">
         </div>
@@ -193,7 +231,7 @@
       </article>
       
       <!-- Project: Energy Poverty AMB (30DaysMapChallenge) -->
-      <article class="project-card sig urban climate">
+      <article class="project-card gis clima vivienda">
         <div class="project-card-image">
           <img src="images/projects/amb-pobresa-energetica/amb_s6_full_card.jpg" alt="Vulnerabilitat Social i Pobresa Energètica a l'AMB" loading="lazy">
         </div>
@@ -227,7 +265,7 @@
 
       
       <!-- Project: Poblenou Habitability & Income (30DayMapChallenge) -->
-      <article class="project-card sig urban">
+      <article class="project-card gis vivienda">
         <div class="project-card-image">
           <img src="images/projects/poblenou-habitabilitat/poblenou_full_card.jpg" alt="Cèdules d'Habitabilitat i Renda al Poblenou" loading="lazy">
         </div>
@@ -259,7 +297,7 @@
       </article>
 
       <!-- Project: Barcelona Superblocks NetLogo Simulation -->
-      <article class="project-card mobility urban">
+      <article class="project-card mobility planning">
         <div class="project-card-image">
           <img src="images/projects/barcelona-superblocks/superblock_card_featured.jpg" alt="Simulación de Superilles en NetLogo" loading="lazy">
         </div>
@@ -292,7 +330,7 @@
 
 
             <!-- Project: Barcelonès Territorial Suitability MCDA -->
-      <article class="project-card sig urban">
+      <article class="project-card gis planning vivienda">
         <div class="project-card-image">
           <img src="images/projects/barcelones-suitability/identificacion-areas-aptas.png" alt="Análisis de Idoneidad Territorial en el Barcelonès" loading="lazy">
         </div>
@@ -324,7 +362,7 @@
       </article>
 
       <!-- Project: Climate Vulnerability IVAC Japan (Aichi) -->
-      <article class="project-card sig clima urban">
+      <article class="project-card gis clima">
         <div class="project-image">
           <img src="images/projects/ivac-japan/ivac_japan_card_thumbnail.jpg?v=2" alt="Vulnerabilidad al Cambio Climático IVAC Aichi Seccions Censals">
         </div>
@@ -366,7 +404,7 @@
         </div>
       </article>
 
-      <article class="project-card sig clima urban">
+      <article class="project-card gis clima">
         <div class="project-image">
           <img src="images/projects/ivac/ivac_card_thumbnail.jpg" alt="Vulnerabilidad al Cambio Climático IVAC Cataluña">
         </div>
@@ -408,7 +446,7 @@
       </article>
 
       <!-- Project: Urban Vulnerability IVU Catalonia -->
-      <article class="project-card sig urban">
+      <article class="project-card gis planning vivienda">
         <div class="project-image">
           <img src="images/projects/ivu/ivu_card_thumbnail.jpg" alt="Vulnerabilidad Urbana IVU Cataluña">
         </div>
@@ -450,7 +488,7 @@
       </article>
 
       <!-- Project: Isochrone Mobility Analysis Sant Adria - Badalona (#30DayMapChallenge Day 3) -->
-      <article class="project-card mobility sig urban">
+      <article class="project-card mobility gis planning">
         <div class="project-image">
           <img src="images/projects/mobility/isocronas_thumbnail.jpg" alt="Modelització d'Isòcrones i Accessibilitat Peatonal Sant Adrià - Badalona">
         </div>
@@ -492,7 +530,7 @@
       </article>
 
       <!-- Project 1: AMB Raster -->
-      <article class="project-card sig">
+      <article class="project-card gis clima">
         <div class="project-image">
           <img src="images/slide_14.png" alt="Análisis Ráster AMB NDVI">
         </div>
@@ -533,7 +571,7 @@
       </article>
 
       <!-- Project 2: UPC TFM Sant Adria - Badalona -->
-      <article class="project-card urban sig">
+      <article class="project-card planning vivienda gis">
         <div class="project-image">
           <img src="images/projects/tfm_upc/A1_Planol_AAE_merged_7.png" alt="Plànol AAE Diagnòstic i Vulnerabilitat - Sant Adrià Badalona">
         </div>
@@ -574,7 +612,7 @@
       </article>
 
       <!-- Project 3: Campus Nord Microclimate (ENVI-met) -->
-      <article class="project-card clima urban">
+      <article class="project-card clima planning">
         <div class="project-image">
           <img src="images/projects/climate/clim_page_25.png" alt="Microclima Campus Nord ENVI-met">
         </div>
@@ -615,7 +653,7 @@
       </article>
 
       <!-- Project 4: Sant Quinti EAE -->
-      <article class="project-card sig clima">
+      <article class="project-card gis clima planning">
         <div class="project-image">
           <img src="images/projects/eae/eae_page_05.png" alt="Evaluación Ambiental Sant Quintí">
         </div>
@@ -656,7 +694,7 @@
       </article>
 
       <!-- Project 5: UB Besòs TFM -->
-      <article class="project-card urban sig">
+      <article class="project-card planning gis">
         <div class="project-image">
           <img src="images/projects/besos_ub/ub_page_15.png" alt="Diseño Urbano Río Besòs">
         </div>
