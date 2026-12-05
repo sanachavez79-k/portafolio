@@ -265,6 +265,19 @@ body.lang-ja .flex-lang[data-lang="ja"] {
   transform: none;
 }
 
+.plain-black-link {
+  color: #151F2E;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+.plain-black-link:hover {
+  color: #000000;
+  font-weight: 700;
+}
+
 /* Portfolio Grid */
 .portfolio-intro {
   margin-bottom: 3rem;
