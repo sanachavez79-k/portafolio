@@ -812,11 +812,11 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 }
 
 .sidebar-bullets li::before {
-  content: "✓";
+  content: "—";
   position: absolute;
   left: 0;
-  color: var(--accent-sage);
-  font-weight: bold;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 /* Footer styling */
