@@ -53,4 +53,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.log(`Language set to: ${lang}`);
   }
+
+  // Mobile hamburger menu toggle
+  const navContainer = document.querySelector('.nav-container');
+  if (navContainer && !navContainer.querySelector('.nav-toggle')) {
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'nav-toggle';
+    toggleBtn.setAttribute('aria-label', 'Menu');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    const iconMenu = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+    const iconClose = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+    toggleBtn.innerHTML = iconMenu;
+
+    const logoEl = navContainer.querySelector('.logo');
+    if (logoEl && logoEl.nextSibling) {
+      navContainer.insertBefore(toggleBtn, logoEl.nextSibling);
+    } else {
+      navContainer.appendChild(toggleBtn);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = navContainer.classList.toggle('nav-open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.innerHTML = isOpen ? iconClose : iconMenu;
+    });
+
+    navContainer.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navContainer.classList.remove('nav-open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.innerHTML = iconMenu;
+      });
+    });
+  }
 });
