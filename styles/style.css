@@ -1613,7 +1613,12 @@ body.portfolio-gallery .project-card:hover .project-title {
 body.portfolio-gallery .project-card-content p,
 body.portfolio-gallery .project-card-content .btn-primary,
 body.portfolio-gallery .project-card-content .project-footer,
-body.portfolio-gallery .project-card-content .read-more {
+body.portfolio-gallery .project-card-content .read-more,
+body.portfolio-gallery .project-info p,
+body.portfolio-gallery .project-info .project-desc,
+body.portfolio-gallery .project-info .btn-primary,
+body.portfolio-gallery .project-info .project-footer,
+body.portfolio-gallery .project-info .read-more {
   display: none !important;
 }
 
