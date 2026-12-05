@@ -671,9 +671,9 @@ body.lang-ja .flex-lang[data-lang="ja"] {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background-color: transparent;
-  color: var(--text-muted);
-  border: none;
+  background: none !important;
+  color: var(--text-muted) !important;
+  border: none !important;
 }
 
 .project-meta-badges .badge:not(:last-child)::after {
