@@ -476,7 +476,9 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 .sidebar-info li {
   display: flex;
   justify-content: space-between;
-  padding: 0.6rem 0;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0.65rem 0;
   border-bottom: 1px dashed var(--border-color);
 }
 
@@ -487,6 +489,11 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 .sidebar-info span.label {
   font-weight: 700;
   color: var(--primary-navy);
+  flex-shrink: 0;
+}
+
+.sidebar-info li > span:last-child {
+  text-align: right;
 }
 
 .about-content h2 {
