@@ -266,6 +266,9 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 }
 
 .plain-black-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: #151F2E;
   font-size: 0.92rem;
   font-weight: 500;
