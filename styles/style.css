@@ -665,13 +665,21 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 .project-meta-badges .badge,
 .badge {
   display: inline-block;
-  padding: 0.35rem 0.85rem;
-  border-radius: 20px;
+  padding: 0;
+  border-radius: 0;
   font-size: 0.82rem;
-  font-weight: 500;
-  background-color: var(--bg-white);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: transparent;
   color: var(--text-muted);
-  border: 1px solid var(--border-color);
+  border: none;
+}
+
+.project-meta-badges .badge:not(:last-child)::after {
+  content: " /";
+  margin-left: 0.35rem;
+  color: #cbd5e1;
 }
 
 .project-meta {
@@ -754,11 +762,11 @@ body.lang-ja .flex-lang[data-lang="ja"] {
 
 .slide-container {
   margin: 2.25rem 0;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--bg-white);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  background-color: transparent;
+  box-shadow: none;
   max-width: 100%;
   width: 100%;
 }
@@ -769,14 +777,14 @@ body.lang-ja .flex-lang[data-lang="ja"] {
   height: auto;
   display: block;
   object-fit: contain;
-  background-color: #f8f9fa;
-  border-bottom: 1px solid var(--border-color);
+  background-color: transparent;
+  border-bottom: none;
 }
 
 .slide-caption {
-  padding: 1.1rem 1.25rem;
-  background-color: var(--bg-cream);
-  font-size: 0.9rem;
+  padding: 0.75rem 0;
+  background-color: transparent;
+  font-size: 0.88rem;
   color: var(--text-muted);
   line-height: 1.5;
   border-top: 1px solid var(--border-color);
