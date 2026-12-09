@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sana Kamiya | Monitoreo InSAR de Infraestructuras Urbanas — Barcelona</title>
+  <meta name="description" content="Prototipo de pipeline InSAR multitemporal en Python para el monitoreo de deformaciones del terreno en infraestructuras de Barcelona (Metro L9 y Puerto de Barcelona) con Sentinel-1.">
+  <link rel="canonical" href="https://sanachavez79-k.github.io/portafolio/projects/barcelona-insar-infrastructure.html">
+
+  <!-- Open Graph / LinkedIn / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sanachavez79-k.github.io/portafolio/projects/barcelona-insar-infrastructure.html">
+  <meta property="og:title" content="Monitoreo InSAR de Infraestructuras en Barcelona | Sana Kamiya">
+  <meta property="og:description" content="Pipeline en Python para descomposición 2D de vectores LOS (Sentinel-1) y modelado geotécnico de subsidencia (fórmula de Peck) en Barcelona.">
+  <meta property="og:image" content="https://sanachavez79-k.github.io/portafolio/images/projects/barcelona-insar/figure1_settlement_trough_peck_metro_l9.png">
+  <meta property="og:image:secure_url" content="https://sanachavez79-k.github.io/portafolio/images/projects/barcelona-insar/figure1_settlement_trough_peck_metro_l9.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Monitoreo InSAR de Infraestructuras en Barcelona | Sana Kamiya">
+  <meta name="twitter:description" content="Pipeline InSAR en Python: integración CDSE Sentinel-1, descomposición 2D y modelado geotécnico de subsidencia.">
+  <meta name="twitter:image" content="https://sanachavez79-k.github.io/portafolio/images/projects/barcelona-insar/figure1_settlement_trough_peck_metro_l9.png">
+
+  <link rel="stylesheet" href="../styles/style.css?v=2.1">
+  <script src="../js/lang.js" defer></script>
+</head>
+<body class="lang-es">
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <a href="../index.html">Sana Kamiya</a>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li>
+            <a href="../index.html">
+              <span data-lang="es">Inicio</span>
+              <span data-lang="ca">Inici</span>
+              <span data-lang="en">Home</span>
+              <span data-lang="ja">ホーム</span>
+            </a>
+          </li>
+          <li>
+            <a href="../about.html">
+              <span data-lang="es">Sobre Mí</span>
+              <span data-lang="ca">Sobre Mi</span>
+              <span data-lang="en">About</span>
+              <span data-lang="ja">プロフィール</span>
+            </a>
+          </li>
+          <li>
+            <a href="../resume.html">
+              <span data-lang="es">Currículum</span>
+              <span data-lang="ca">Currículum</span>
+              <span data-lang="en">Resume</span>
+              <span data-lang="ja">履歴書</span>
+            </a>
+          </li>
+          <li>
+            <a href="../portfolio.html" class="active">
+              <span data-lang="es">Portafolio</span>
+              <span data-lang="ca">Portafoli</span>
+              <span data-lang="en">Portfolio</span>
+              <span data-lang="ja">ポートフォリオ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang-select="es">ES</button>
+        <button class="lang-btn" data-lang-select="ca">CA</button>
+        <button class="lang-btn" data-lang-select="en">EN</button>
+        <button class="lang-btn" data-lang-select="ja">JA</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Project Header Banner -->
+  <section class="project-detail-header">
+    <h1 class="font-serif">
+      <span data-lang="es">Monitoreo InSAR Multitemporal de Infraestructuras Urbanas: Barcelona (Metro L9 y Puerto)</span>
+      <span data-lang="ca">Monitoratge InSAR Multitemporal d'Infraestructures Urbanes: Barcelona (Metro L9 i Port)</span>
+      <span data-lang="en">Multi-Temporal InSAR Monitoring of Urban Infrastructure: Barcelona (Metro L9 &amp; Port)</span>
+      <span data-lang="ja">都市インフラの時系列 InSAR 変位モニタリング：バルセロナ（地下鉄L9・バルセロナ港）</span>
+    </h1>
+
+    <div class="project-meta-badges">
+      <span class="badge">Sentinel-1 IW SLC</span>
+      <span class="badge">CDSE OData API</span>
+      <span class="badge">Python (NumPy / SciPy)</span>
+      <span class="badge">2D LOS Decomposition</span>
+      <span class="badge">Peck Settlement Model</span>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <main class="container project-layout">
+
+    <article class="project-body">
+
+      <!-- Section 1: Context & Objectives -->
+      <section class="project-section">
+        <h2>
+          <span data-lang="es">Contexto y Objetivos del Prototipo</span>
+          <span data-lang="ca">Context i Objectius del Prototip</span>
+          <span data-lang="en">Context &amp; Prototype Objectives</span>
+          <span data-lang="ja">背景とプロトタイプの目的</span>
+        </h2>
+        <p>
+          <span data-lang="es">
+            Este proyecto desarrolla un <strong>prototipo de pipeline de procesamiento InSAR y modelado geotécnico en Python</strong> orientado al monitoreo de deformaciones del terreno en infraestructuras críticas del Área Metropolitana de Barcelona: la excavación con tuneladora (TBM) de la <strong>Línea 9 del Metro (L9)</strong> y los suelos deltaicos blandos del <strong>Puerto de Barcelona (Moll Prat)</strong> y el Aeropuerto de El Prat.
+          </span>
+          <span data-lang="ca">
+            Aquest projecte desenvolupa un <strong>prototip de pipeline de processament InSAR i modelatge geotècnic en Python</strong> orientat al monitoratge de deformacions del terreny en infraestructures crítiques de l'Àrea Metropolitana de Barcelona: l'excavació amb tuneladora (TBM) de la <strong>Línia 9 del Metro (L9)</strong> i els sòls deltaics tous del <strong>Port de Barcelona (Moll Prat)</strong> i l'Aeroport del Prat.
+          </span>
+          <span data-lang="en">
+            This project implements a <strong>Python-based InSAR post-processing and geotechnical modeling prototype</strong> designed to monitor ground deformation affecting critical infrastructure in the Barcelona Metropolitan Area: the Tunnel Boring Machine (TBM) alignment of <strong>Metro Line 9 (L9)</strong> and the reclaimed deltaic clays at the <strong>Port of Barcelona (Moll Prat)</strong> and El Prat Airport.
+          </span>
+          <span data-lang="ja">
+            本プロジェクトは、バルセロナ大都市圏の重要インフラにおける地盤変位監視を想定した、<strong>Python による InSAR 後処理および地盤工学モデリングのプロトタイプ・パイプライン</strong>です。対象は<strong>地下鉄9号線（Metro L9）</strong>のシールドトンネル掘削区間および<strong>バルセロナ港（Moll Prat）</strong>・エル・プラット空港周辺の軟弱デルタ地盤です。
+          </span>
+        </p>
+        <p>
+          <span data-lang="es">
+            El flujo integra la consulta automatizada de escenas reales Sentinel-1 en el portal oficial europeo <strong>Copernicus Data Space Ecosystem (CDSE)</strong>, junto con módulos matemáticos validados mediante escenarios sintéticos para la descomposición vectorial 2D y la evaluación de riesgos estructurales.
+          </span>
+          <span data-lang="ca">
+            El flux integra la consulta automatitzada d'escenes reals Sentinel-1 al portal oficial europeu <strong>Copernicus Data Space Ecosystem (CDSE)</strong>, juntament amb mòduls matemàtics validats mitjançant escenaris sintètics per a la descomposició vectorial 2D i l'avaluació de riscos estructurals.
+          </span>
+          <span data-lang="en">
+            The workflow combines automated querying of real Sentinel-1 IW SLC scenes from the official <strong>Copernicus Data Space Ecosystem (CDSE)</strong> with mathematically verified Python modules—validated on synthetic geotechnical scenarios—for 2D vector decomposition and structural risk alerting.
+          </span>
+          <span data-lang="ja">
+            欧州公式の <strong>Copernicus Data Space Ecosystem (CDSE)</strong> API による実衛星シーン検索と、合成データを用いた2D変位分解・地盤工学的リスク判定アルゴリズムの検証を組み合わせて構築しています。
+          </span>
+        </p>
+      </section>
+
+      <!-- Section 2: Tunnel Settlement Modeling (Peck) -->
+      <section class="project-section">
+        <h2>
+          <span data-lang="es">1. Modelado de Subsidencia en Túneles (Fórmula de Peck)</span>
+          <span data-lang="ca">1. Modelatge de Subsidència en Túnels (Fórmula de Peck)</span>
+          <span data-lang="en">1. Tunnel Settlement Trough Modeling (Peck's Formula)</span>
+          <span data-lang="ja">1. トンネル掘削に伴う沈下トラフのモデル化（Peck の式）</span>
+        </h2>
+        <p>
+          <span data-lang="es">
+            Para evaluar la deformación transversal inducida por la excavación de túneles urbanos (Metro L9), el módulo <code>04_profile_analysis.py</code> ajusta los puntos de dispersión persistente (PS) mediante mínimos cuadrados no lineales a la formulación empírica de <strong>Peck (1969)</strong>: <em>S(x) = S<sub>max</sub> · exp(-x² / 2i²)</em>. Además, calcula la distorsión angular máxima (<em>β = |dS/dx|</em>) y verifica automáticamente el umbral de daño estructural (<em>β &gt; 1/500</em> rad).
+          </span>
+          <span data-lang="ca">
+            Per avaluar la deformació transversal induïda per l'excavació de túnels urbans (Metro L9), el mòdul <code>04_profile_analysis.py</code> ajusta els punts de dispersió persistent (PS) mitjançant mínims quadrats no lineals a la formulació empírica de <strong>Peck (1969)</strong>: <em>S(x) = S<sub>max</sub> · exp(-x² / 2i²)</em>. A més, calcula la distorsió angular màxima (<em>β = |dS/dx|</em>) i verifica automàticament el llindar de dany estructural (<em>β &gt; 1/500</em> rad).
+          </span>
+          <span data-lang="en">
+            To evaluate transverse surface deformation above urban TBM tunnels (Metro L9), <code>04_profile_analysis.py</code> fits Persistent Scatterer (PS) observations using nonlinear least squares to <strong>Peck's empirical formula (1969)</strong>: <em>S(x) = S<sub>max</sub> · exp(-x² / 2i²)</em>. It also computes the maximum angular distortion (<em>β = |dS/dx|</em>) and flags potential structural risk against the <em>1/500</em> rad engineering threshold.
+          </span>
+          <span data-lang="ja">
+            都市部シールドトンネル（Metro L9）直上の地表面変位を評価するため、<code>04_profile_analysis.py</code> では非線形最小二乗法を用いて PS 観測点を <strong>Peck の経験式（1969）</strong>（<em>S(x) = S<sub>max</sub> · exp(-x² / 2i²)</em>）にフィッティングします。さらに変曲点での最大角歪み（<em>β = |dS/dx|</em>）を算出し、構造損傷基準（<em>1/500</em> rad）を超過していないかを自動判定します。
+          </span>
+        </p>
+
+        <div class="slide-container">
+          <a href="../images/projects/barcelona-insar/figure1_settlement_trough_peck_metro_l9.png" target="_blank" title="Ver figura a 300 DPI">
+            <img src="../images/projects/barcelona-insar/figure1_settlement_trough_peck_metro_l9.png" alt="Peck Settlement Trough Model — Metro L9" class="slide-image">
+          </a>
+          <div class="slide-caption">
+            <span data-lang="es"><strong>Figura 1:</strong> Validación sintética del perfil de subsidencia transversal sobre el eje del Metro L9 ajustado mediante la curva de Peck y verificación del límite de distorsión angular (1/500).</span>
+            <span data-lang="ca"><strong>Figura 1:</strong> Validació sintètica del perfil de subsidència transversal sobre l'eix del Metro L9 ajustat mitjançant la corba de Peck i verificació del límit de distorsió angular (1/500).</span>
+            <span data-lang="en"><strong>Figure 1:</strong> Synthetic validation of the transverse settlement trough above the Metro L9 tunnel axis fitted with Peck's curve, including inflection point and angular distortion threshold check (1/500).</span>
+            <span data-lang="ja"><strong>図1：</strong>地下鉄 L9 トンネル軸に直交する沈下トラフの合成データ検証。Peck 曲線によるフィッティング結果、変曲点、および角歪み基準（1/500）の自動判定。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Port Consolidation Time Series -->
+      <section class="project-section">
+        <h2>
+          <span data-lang="es">2. Consolidación a Largo Plazo en Suelos Deltaicos (Puerto de Barcelona)</span>
+          <span data-lang="ca">2. Consolidació a Llarg Termini en Sòls Deltaics (Port de Barcelona)</span>
+          <span data-lang="en">2. Long-Term Consolidation in Deltaic Clays (Port of Barcelona)</span>
+          <span data-lang="ja">2. デルタ軟弱地盤における長期圧密沈下の時系列モデル（バルセロナ港）</span>
+        </h2>
+        <p>
+          <span data-lang="es">
+            En terrenos ganados al mar sobre arcillas blandas del Delta del Llobregat (Moll Prat), los asentamientos siguen una tendencia logarítmica de consolidación secundaria con oscilaciones estacionales. El prototipo modela la evolución acumulada y su derivada temporal (tasa anual de subsidencia en mm/año) para detectar la atenuación hacia un régimen de fluencia estable.
+          </span>
+          <span data-lang="ca">
+            En terrenys guanyats al mar sobre argiles toves del Delta del Llobregat (Moll Prat), els assentaments segueixen una tendència logarítmica de consolidació secundària amb oscil·lacions estacionals. El prototip modela l'evolució acumulada i la seva derivada temporal (taxa anual de subsidència en mm/any) per detectar l'atenuació cap a un règim estable.
+          </span>
+          <span data-lang="en">
+            On reclaimed land underlain by soft Llobregat Delta clays (Moll Prat), settlement typically follows a logarithmic secondary consolidation curve with seasonal fluctuations. The prototype tracks both cumulative displacement and instantaneous subsidence rate (mm/year) to monitor attenuation toward steady secondary creep.
+          </span>
+          <span data-lang="ja">
+            リョブレガット・デルタの軟弱粘土層上に造成された埋立地（Moll Prat）では、季節変動を伴う対数的な二次圧密沈下が生じます。本モジュールでは累積変位量と瞬時沈下速度（mm/年）の双方を抽出し、沈下速度の減衰傾向を定量化します。
+          </span>
+        </p>
+
+        <div class="slide-container">
+          <a href="../images/projects/barcelona-insar/figure2_consolidation_port_barcelona.png" target="_blank" title="Ver figura a 300 DPI">
+            <img src="../images/projects/barcelona-insar/figure2_consolidation_port_barcelona.png" alt="Consolidation Time Series — Port of Barcelona" class="slide-image">
+          </a>
+          <div class="slide-caption">
+            <span data-lang="es"><strong>Figura 2:</strong> Escenario sintético de 6 años de evolución temporal de asentamiento por consolidación y tasa instantánea (mm/año) en el Puerto de Barcelona (Moll Prat).</span>
+            <span data-lang="ca"><strong>Figura 2:</strong> Escenari sintètic de 6 anys d'evolució temporal d'assentament per consolidació i taxa instantània (mm/any) al Port de Barcelona (Moll Prat).</span>
+            <span data-lang="en"><strong>Figure 2:</strong> 6-year synthetic consolidation time-series scenario at Port of Barcelona (Moll Prat), illustrating cumulative vertical displacement and attenuating subsidence rate (mm/year).</span>
+            <span data-lang="ja"><strong>図2：</strong>バルセロナ港（Moll Prat）を想定した6年間の圧密沈下時系列シナリオ（累積鉛直変位および年間沈下速度の推移）。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 2D Vector Decomposition -->
+      <section class="project-section">
+        <h2>
+          <span data-lang="es">3. Descomposición Vectorial 2D (Órbitas Ascendente y Descendente)</span>
+          <span data-lang="ca">3. Descomposició Vectorial 2D (Òrbites Ascendent i Descendent)</span>
+          <span data-lang="en">3. 2D Vector Decomposition (Ascending &amp; Descending Orbits)</span>
+          <span data-lang="ja">3. 昇降軌道結合による 2D 変位ベクトル分解</span>
+        </h2>
+        <p>
+          <span data-lang="es">
+            Las mediciones InSAR se registran en la línea de visión del satélite (LOS), mezclando desplazamientos verticales y horizontales. El módulo <code>03_decompose_2d.py</code> resuelve el sistema lineal 2×2 combinando geometrías ascendentes (<em>heading ≈ -13.5°</em>) y descendentes (<em>heading ≈ -166.5°</em>) de Sentinel-1 sobre Barcelona para recuperar de forma exacta la componente vertical (<em>d<sub>up</sub></em>) y Este-Oeste (<em>d<sub>east</sub></em>).
+          </span>
+          <span data-lang="ca">
+            Les mesures InSAR es registren en la línia de visió del satèl·lit (LOS), barrejant desplaçaments verticals i horitzontals. El mòdul <code>03_decompose_2d.py</code> resol el sistema lineal 2×2 combinant geometries ascendents (<em>heading ≈ -13.5°</em>) i descendents (<em>heading ≈ -166.5°</em>) de Sentinel-1 sobre Barcelona per recuperar de manera exacta la component vertical (<em>d<sub>up</sub></em>) i Est-Oest (<em>d<sub>east</sub></em>).
+          </span>
+          <span data-lang="en">
+            Raw InSAR measurements are projected along the satellite Line-of-Sight (LOS), conflating vertical and horizontal motion. Module <code>03_decompose_2d.py</code> inverts the 2×2 linear system using Sentinel-1 Ascending (<em>heading ≈ -13.5°</em>) and Descending (<em>heading ≈ -166.5°</em>) viewing geometries over Barcelona to isolate true Vertical (<em>d<sub>up</sub></em>) and East-West (<em>d<sub>east</sub></em>) velocities.
+          </span>
+          <span data-lang="ja">
+            衛星が観測する視線方向（LOS）変位は鉛直・水平成分が混在しています。<code>03_decompose_2d.py</code> では、バルセロナ上空の Sentinel-1 昇道（<em>heading ≈ -13.5°</em>）および降道（<em>heading ≈ -166.5°</em>）の幾何条件から 2×2 線形連立方程式を解き、真の鉛直変位（<em>d<sub>up</sub></em>）と東西変位（<em>d<sub>east</sub></em>）を数学的に分離します。
+          </span>
+        </p>
+
+        <div class="slide-container">
+          <a href="../images/projects/barcelona-insar/figure3_2d_vector_decomposition.png" target="_blank" title="Ver figura a 300 DPI">
+            <img src="../images/projects/barcelona-insar/figure3_2d_vector_decomposition.png" alt="2D InSAR Vector Decomposition Validation" class="slide-image">
+          </a>
+          <div class="slide-caption">
+            <span data-lang="es"><strong>Figura 3:</strong> Verificación matemática de la inversión 2D (250 puntos sintéticos con ruido de ±0.5 mm/año): comparación entre valores reales y reconstruidos para velocidades verticales y Este-Oeste.</span>
+            <span data-lang="ca"><strong>Figura 3:</strong> Verificació matemàtica de la inversió 2D (250 punts sintètics amb soroll de ±0.5 mm/any): comparació entre valors reals i reconstruïts per a velocitats verticals i Est-Oest.</span>
+            <span data-lang="en"><strong>Figure 3:</strong> Mathematical validation of the 2D LOS inversion (250 synthetic points with ±0.5 mm/yr noise), comparing ground truth against reconstructed Vertical and East-West velocities.</span>
+            <span data-lang="ja"><strong>図3：</strong>2D ベクトル逆解析の精度検証（ノイズ ±0.5 mm/年 を付加した250点の合成テストにおける真値と復元値の比較）。</span>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Project Sidebar -->
+    <aside class="project-sidebar">
+      <div class="sidebar-card">
+        <h3>
+          <span data-lang="es">Ficha Técnica</span>
+          <span data-lang="ca">Fitxa Tècnica</span>
+          <span data-lang="en">Technical Metadata</span>
+          <span data-lang="ja">技術仕様</span>
+        </h3>
+        <ul class="tech-list">
+          <li>
+            <span data-lang="es"><strong>Sensor:</strong> Sentinel-1 IW SLC (C-band SAR).</span>
+            <span data-lang="ca"><strong>Sensor:</strong> Sentinel-1 IW SLC (C-band SAR).</span>
+            <span data-lang="en"><strong>Sensor:</strong> Sentinel-1 IW SLC (C-band SAR).</span>
+            <span data-lang="ja"><strong>センサー：</strong>Sentinel-1 IW SLC（Cバンド SAR）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Catálogo API:</strong> Copernicus Data Space Ecosystem (CDSE) OData v1 (5 escenas Asc + 5 Desc consultadas, ene–jun 2023).</span>
+            <span data-lang="ca"><strong>Catàleg API:</strong> Copernicus Data Space Ecosystem (CDSE) OData v1 (5 escenes Asc + 5 Desc consultades, gen–juny 2023).</span>
+            <span data-lang="en"><strong>Catalog API:</strong> Copernicus Data Space Ecosystem (CDSE) OData v1 (5 Asc + 5 Desc scenes queried, Jan–Jun 2023).</span>
+            <span data-lang="ja"><strong>データ取得 API：</strong>CDSE OData v1（2023年1〜6月：昇道5シーン・降道5シーンを検索確認済）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Área de estudio (AOI):</strong> Área Metropolitana de Barcelona (2.00°E–2.25°E, 41.28°N–41.48°N, EPSG:4326).</span>
+            <span data-lang="ca"><strong>Àrea d'estudi (AOI):</strong> Àrea Metropolitana de Barcelona (2.00°E–2.25°E, 41.28°N–41.48°N, EPSG:4326).</span>
+            <span data-lang="en"><strong>Study Area (AOI):</strong> Barcelona Metropolitan Area (2.00°E–2.25°E, 41.28°N–41.48°N, EPSG:4326).</span>
+            <span data-lang="ja"><strong>対象領域（AOI）：</strong>バルセロナ大都市圏（東経 2.00°〜2.25°、北緯 41.28°〜41.48°、EPSG:4326）</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Stack:</strong> Python 3.9+, NumPy, SciPy, Matplotlib, GeoJSON, Jupyter Notebook.</span>
+            <span data-lang="ca"><strong>Stack:</strong> Python 3.9+, NumPy, SciPy, Matplotlib, GeoJSON, Jupyter Notebook.</span>
+            <span data-lang="en"><strong>Stack:</strong> Python 3.9+, NumPy, SciPy, Matplotlib, GeoJSON, Jupyter Notebook.</span>
+            <span data-lang="ja"><strong>使用技術：</strong>Python 3.9+, NumPy, SciPy, Matplotlib, GeoJSON, Jupyter Notebook</span>
+          </li>
+          <li>
+            <span data-lang="es"><strong>Estado:</strong> Prototipo de pipeline y validación geotécnica con datos sintéticos.</span>
+            <span data-lang="ca"><strong>Estat:</strong> Prototip de pipeline i validació geotècnica amb dades sintètiques.</span>
+            <span data-lang="en"><strong>Status:</strong> Pipeline &amp; geotechnical modeling prototype (synthetic validation).</span>
+            <span data-lang="ja"><strong>ステータス：</strong>パイプライン実装＆合成データによる地盤工学モデル検証プロトタイプ</span>
+          </li>
+        </ul>
+
+        <div style="margin-top: 1.5rem; text-align: center;">
+          <a href="../portfolio.html" class="btn-primary" style="display: block; width: 100%; box-sizing: border-box;">
+            <span data-lang="es">Volver al Portafolio</span>
+            <span data-lang="ca">Tornar al Portafoli</span>
+            <span data-lang="en">Back to Portfolio</span>
+            <span data-lang="ja">ポートフォリオ一覧へ戻る</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="padding: 0;">
+      <p>&copy; 2026 Sana Kamiya. GIS &amp; Urban Design Portfolio.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../portfolio.html">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

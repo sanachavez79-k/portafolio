@@ -153,6 +153,12 @@
         <span data-lang="en">GIS</span>
         <span data-lang="ja">GIS</span>
       </button>
+      <button class="filter-btn" data-filter="remote-sensing">
+        <span data-lang="es">Teledetección / InSAR</span>
+        <span data-lang="ca">Teledetecció / InSAR</span>
+        <span data-lang="en">Remote Sensing</span>
+        <span data-lang="ja">衛星・リモートセンシング</span>
+      </button>
       <button class="filter-btn" data-filter="clima">
         <span data-lang="es">Clima</span>
         <span data-lang="ca">Clima</span>
@@ -188,6 +194,39 @@
     <!-- Projects Grid (3 Columns) -->
     <div class="project-grid">
 
+      <!-- Project: Barcelona InSAR Infrastructure Monitoring -->
+      <article class="project-card remote-sensing gis">
+        <div class="project-card-image">
+          <img src="images/projects/barcelona-insar/figure1_settlement_trough_peck_metro_l9.png" alt="Monitoreo InSAR de Infraestructuras — Metro L9 y Puerto de Barcelona" loading="lazy">
+        </div>
+        <div class="project-card-content">
+          <div class="project-card-badges">
+            <span class="badge">Sentinel-1 IW SLC</span>
+            <span class="badge">Python / SciPy</span>
+            <span class="badge">InSAR 2D Decomposition</span>
+            <span class="badge">Barcelona</span>
+          </div>
+          <h3>
+            <span data-lang="es">Monitoreo InSAR de Infraestructuras Urbanas: Metro L9 y Puerto de Barcelona</span>
+            <span data-lang="ca">Monitoratge InSAR d'Infraestructures Urbanes: Metro L9 i Port de Barcelona</span>
+            <span data-lang="en">Multi-Temporal InSAR Monitoring: Metro L9 &amp; Port of Barcelona</span>
+            <span data-lang="ja">都市インフラの時系列 InSAR 変位モニタリング：バルセロナ（地下鉄L9・バルセロナ港）</span>
+          </h3>
+          <p>
+            <span data-lang="es">Prototipo en Python de pipeline InSAR y modelado geotécnico: consulta de escenas Sentinel-1 vía API CDSE, descomposición vectorial 2D (vertical / Este-Oeste) y validación sintética de subsidencia en túneles (fórmula de Peck) y consolidación deltaica.</span>
+            <span data-lang="ca">Prototip en Python de pipeline InSAR i modelatge geotècnic: consulta d'escenes Sentinel-1 via API CDSE, descomposició vectorial 2D (vertical / Est-Oest) i validació sintètica de subsidència en túnels (fórmula de Peck) i consolidació deltaica.</span>
+            <span data-lang="en">Python InSAR &amp; geotechnical modeling prototype: automated Sentinel-1 querying via CDSE OData API, 2D LOS vector decomposition (Vertical / E-W), and synthetic validation of Peck tunnel settlement troughs and deltaic consolidation.</span>
+            <span data-lang="ja">CDSE API による Sentinel-1 衛星データ検索、昇降軌道結合による2D変位分解（鉛直・東西）、Peck の式を用いたトンネル沈下トラフ解析および港湾圧密沈下モデルの Python プロトタイプ。</span>
+          </p>
+          <a href="projects/barcelona-insar-infrastructure.html" class="btn-primary" style="margin-top: auto; align-self: flex-start;">
+            <span data-lang="es">Ver Proyecto Completo</span>
+            <span data-lang="ca">Veure Projecte Complet</span>
+            <span data-lang="en">View Project Details</span>
+            <span data-lang="ja">詳細を見る</span>
+          </a>
+        </div>
+      </article>
+
       <!-- Project: Sant Andreu Thermal Discomfort (30DayMapChallenge Day 9) -->
       <article class="project-card gis clima">
         <div class="project-card-image">
@@ -221,7 +260,7 @@
       </article>
 
       <!-- Project: La Molina NDVI Raster Analysis -->
-      <article class="project-card gis clima">
+      <article class="project-card remote-sensing gis clima">
         <div class="project-card-image">
           <img src="images/projects/la-molina-ndvi/la_molina_ndvi_card.jpg" alt="Índice de Vegetación (NDVI) — Distrito de La Molina, Lima" loading="lazy">
         </div>
@@ -529,7 +568,7 @@
       </article>
 
       <!-- Project 1: AMB Raster -->
-      <article class="project-card gis clima">
+      <article class="project-card remote-sensing gis clima">
         <div class="project-image">
           <img src="images/slide_14.png" alt="Análisis Ráster AMB NDVI">
         </div>
